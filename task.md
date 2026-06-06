@@ -1,0 +1,54 @@
+# Task List - Local GraphRAG Test Script Generator (Modular Build)
+
+- [x] Project Setup & Dependencies
+    - [x] Create virtual environment and install packages (`openai`, `chromadb`, `sentence-transformers`, `pypdf`, `python-dotenv`)
+    - [x] Create `requirements.txt`
+- [x] Configuration & Secrets Setup
+    - [x] Create `.env` file containing `OPENROUTER_API_KEY`
+    - [x] Create `config.py` to parse environment variables and setup folder paths (for Chroma DB persistence)
+- [x] 1. Document Parser Module (`backend/document_parser.py`)
+    - [x] Create `document_parser.py`
+    - [x] Implement TXT and MD text loading
+    - [x] Implement PDF text extraction (using `pypdf`)
+    - [x] Implement Word DOCX text and table parsing (using `python-docx`)
+    - [x] Implement AOM JSON structure formatting
+- [x] 2. Text Chunker Module (`backend/text_chunker.py`)
+    - [x] Create `text_chunker.py`
+    - [x] Implement recursive-style character splitter with configurable chunk size and overlap
+- [x] 3. Vector DB Module (`backend/vector_db.py`)
+    - [x] Create `vector_db.py`
+    - [x] Initialize local `nomic-ai/nomic-embed-text-v1.5` embeddings via `sentence-transformers`
+    - [x] Implement persistent ChromaDB collection setup
+    - [x] Implement chunk upsert, delete-by-document, and semantic Top-K query
+- [x] 4. Graph DB Module (`backend/graph_db.py`)
+    - [x] Create `graph_db.py`
+    - [x] Implement NetworkX loading and saving to local `graph.json`
+    - [x] Write OpenRouter extraction prompts for entities and relations
+    - [x] Parse JSON output to add graph nodes/edges
+    - [x] Implement Personalized PageRank algorithm
+- [x] 5. Atlassian Client Module (`backend/atlassian_client.py`)
+    - [x] Create `atlassian_client.py`
+    - [x] Implement Jira API fetch (ticket summary, description, comments, acceptance criteria)
+    - [x] Implement Confluence API fetch (page body cleaned to raw markdown)
+- [x] 6. Ranking Module (`backend/ranking.py`)
+    - [x] Create `ranking.py`
+    - [x] Implement pure Python BM25 keyword scorer
+    - [x] Implement Reciprocal Rank Fusion (RRF) list-merging logic
+- [x] 7. RAG Ingestion Coordinator (`backend/indexer.py`)
+    - [x] Create `backend/indexer.py`
+    - [x] Create `jira_jql.txt` to store JQL query separately
+    - [x] Implement `sync_state.json` tracking for last synced timestamp
+    - [x] Implement local docs scanning, hash-checking, and deletion of removed files
+    - [x] Implement incremental Jira sync using JQL time filters and Confluence sync
+- [x] 8. Generator Module (`backend/generator.py`)
+    - [x] Create `generator.py`
+    - [x] Setup system prompt combining story requirements, RAG guidelines, and edge-case tables
+    - [x] Connect OpenRouter chat completion to output markdown manual test cases
+- [x] 9. Streamlit UI Module (`app.py`)
+    - [x] Install `streamlit` in virtual environment
+    - [x] Create `app.py`
+    - [x] Implement directory monitor for `./docs/` folder sync
+    - [x] Implement URL input fields and Test Generator dashboard
+- [x] Verification
+    - [x] Run full pipeline verification test
+    - [x] Validate happy path and edge cases manually

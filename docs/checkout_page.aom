@@ -1,0 +1,32 @@
+{
+  "role": "page",
+  "name": "Checkout Page",
+  "children": [
+    {
+      "role": "heading",
+      "name": "Order Summary"
+    },
+    {
+      "role": "form",
+      "name": "Coupon Section",
+      "children": [
+        {
+          "role": "textbox",
+          "name": "Coupon Code",
+          "description": "Enter coupon code",
+          "required": false
+        },
+        {
+          "role": "button",
+          "name": "Apply Coupon",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "role": "button",
+      "name": "Proceed to Payment",
+      "required": true
+    }
+  ]
+}

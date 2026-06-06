@@ -1,0 +1,27 @@
+{
+  "role": "page",
+  "name": "Order Tracking",
+  "children": [
+    {
+      "role": "heading",
+      "name": "Order Status Tracking"
+    },
+    {
+      "role": "status",
+      "name": "Active shipment tracker"
+    },
+    {
+      "role": "text",
+      "name": "Carrier status description"
+    },
+    {
+      "role": "link",
+      "name": "Carrier Tracking Link",
+      "description": "External redirect to carrier tracking"
+    },
+    {
+      "role": "button",
+      "name": "Contact Customer Support"
+    }
+  ]
+}

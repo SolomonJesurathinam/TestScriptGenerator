@@ -1,0 +1,9 @@
+Guest Checkout System Requirements
+
+1. Access Gate:
+User must have the option to "Checkout as Guest" without creating password.
+
+2. Invoice & Conversion:
+- After checkout, send order confirmation to guest email.
+- Display a button on the confirmation page: "Save my details for next time" (asks for password).
+- If guest converts, load the guest shipping address as their default profile address.

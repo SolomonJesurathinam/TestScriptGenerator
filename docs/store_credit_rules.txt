@@ -1,0 +1,12 @@
+Store Credit Usage Policies
+
+1. Balance Check:
+Store credit must be loaded dynamically from the user's wallet table.
+
+2. Combination and Exclusions:
+- Store credit CAN be combined with Credit Cards or Debit Cards to pay order balance.
+- Store credit CANNOT be combined with any coupon codes or promotional discounts.
+
+3. Calculation rules:
+- If Order Total <= Store Credit: Order Balance = $0, Store Credit Balance = Store Credit - Order Total.
+- If Order Total > Store Credit: Order Balance = Order Total - Store Credit, Store Credit Balance = $0.

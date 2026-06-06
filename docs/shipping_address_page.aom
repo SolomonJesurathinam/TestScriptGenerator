@@ -1,0 +1,43 @@
+{
+  "role": "page",
+  "name": "Shipping Address",
+  "children": [
+    {
+      "role": "textbox",
+      "name": "Full Name",
+      "required": true
+    },
+    {
+      "role": "textbox",
+      "name": "Street Address",
+      "required": true
+    },
+    {
+      "role": "textbox",
+      "name": "City",
+      "required": true
+    },
+    {
+      "role": "combobox",
+      "name": "Country",
+      "description": "Select country",
+      "required": true
+    },
+    {
+      "role": "textbox",
+      "name": "State/Province",
+      "required": false
+    },
+    {
+      "role": "textbox",
+      "name": "ZIP/Postal Code",
+      "description": "Numeric or Alphanumeric ZIP",
+      "required": true
+    },
+    {
+      "role": "button",
+      "name": "Submit Address",
+      "disabled": false
+    }
+  ]
+}

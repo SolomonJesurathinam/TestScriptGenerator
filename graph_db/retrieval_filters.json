@@ -1,0 +1,14 @@
+{
+  "jira": {
+    "allowed_statuses": [
+      "Done",
+      "Resolved",
+      "Closed",
+      "Ready for Testing"
+    ],
+    "allowed_assignees": [],
+    "ignored_assignees": [
+      "Unassigned"
+    ]
+  }
+}
