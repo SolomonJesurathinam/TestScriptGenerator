@@ -108,7 +108,7 @@ def delete_document(doc_id: str):
     except Exception as e:
         print(f"Error deleting document '{doc_id}' from ChromaDB: {e}")
 
-def upsert_document(doc_id: str, text: str, source_type: str, title: str, status: str = None, assignee: str = None) -> bool:
+def upsert_document(doc_id: str, text: str, source_type: str, title: str, status: str = None, assignee: str = None, timestamp: str = None) -> bool:
     """
     Calculates the MD5 hash of the text. If it matches the existing hash in ChromaDB,
     skips the ingestion. Otherwise, deletes old chunks, processes new chunks,
@@ -120,26 +120,26 @@ def upsert_document(doc_id: str, text: str, source_type: str, title: str, status
     if not text or not text.strip():
         print(f"[{doc_id}] Empty text content. Skipping vector DB upsert.")
         return False
-
+ 
     new_hash = calculate_hash(text)
     existing_hash = get_document_hash(doc_id)
-
+ 
     if existing_hash == new_hash:
         print(f"[{doc_id}] Vector DB already up-to-date (hash match).")
         return False
-
+ 
     print(f"[{doc_id}] Hash mismatch/new doc. Updating Vector DB (hash: {new_hash})...")
     
     # 1. Clear existing chunks to prevent duplicates/ghost chunks
     delete_document(doc_id)
-
+ 
     # 2. Chunk the text content
     from backend.text_chunker import chunk_content
     chunks = chunk_content(text, source_type)
     if not chunks:
         print(f"[{doc_id}] Text resulted in 0 chunks after splitting.")
         return False
-
+ 
     # 3. Create unique chunk IDs and metadata payloads
     ids = [f"{doc_id}_chunk_{i}" for i in range(len(chunks))]
     metadatas = []
@@ -156,6 +156,8 @@ def upsert_document(doc_id: str, text: str, source_type: str, title: str, status
             meta["status"] = status
         if assignee is not None:
             meta["assignee"] = assignee
+        if timestamp is not None:
+            meta["timestamp"] = timestamp
         metadatas.append(meta)
 
     # 4. Generate embeddings (using configured provider)

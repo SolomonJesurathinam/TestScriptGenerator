@@ -44,20 +44,34 @@ def index_file(filepath: Path) -> bool:
         print(f"[Indexer] File not found: {filepath}")
         return False
         
-    doc_id = filepath.name
+    try:
+        relative_path = filepath.relative_to(DOCS_DIR)
+        doc_id = str(relative_path).replace("\\", "/")
+    except ValueError:
+        doc_id = filepath.name
+
     try:
         text = parse_file(filepath)
         if not text or not text.strip():
             print(f"[Indexer] Skipping empty file: {doc_id}")
             return False
             
+        # Get file modification timestamp
+        try:
+            mtime = filepath.stat().st_mtime
+            from datetime import datetime, timezone
+            timestamp = datetime.fromtimestamp(mtime, timezone.utc).isoformat()
+        except Exception:
+            timestamp = None
+
         print(f"[Indexer] Indexing local file '{doc_id}'...")
         # 1. Index in Vector DB
         updated_vector = upsert_document(
             doc_id=doc_id,
             text=text,
             source_type="file",
-            title=doc_id
+            title=doc_id,
+            timestamp=timestamp
         )
         
         # 2. Index in Graph DB
@@ -65,7 +79,8 @@ def index_file(filepath: Path) -> bool:
             doc_id=doc_id,
             text=text,
             source_type="file",
-            title=doc_id
+            title=doc_id,
+            timestamp=timestamp
         )
         
         return updated_vector or updated_graph
@@ -84,9 +99,9 @@ def sync_local_docs_folder() -> dict:
     docs_dir = Path(DOCS_DIR)
     docs_dir.mkdir(exist_ok=True)
     
-    # 1. Scan folder for present files
-    present_files = list(docs_dir.glob("*"))
-    present_doc_ids = {f.name for f in present_files if f.is_file()}
+    # 1. Scan folder recursively for present files
+    present_files = list(docs_dir.rglob("*"))
+    present_doc_ids = {str(f.relative_to(docs_dir)).replace("\\", "/") for f in present_files if f.is_file()}
     
     added_or_updated = 0
     skipped = 0
@@ -213,7 +228,8 @@ def sync_jira_tickets() -> dict:
                 source_type="jira",
                 title=title,
                 status=issue["status"],
-                assignee=issue["assignee"]
+                assignee=issue["assignee"],
+                timestamp=issue.get("updated")
             )
             
             # Index in Graph DB
@@ -223,7 +239,8 @@ def sync_jira_tickets() -> dict:
                 source_type="jira",
                 title=title,
                 status=issue["status"],
-                assignee=issue["assignee"]
+                assignee=issue["assignee"],
+                timestamp=issue.get("updated")
             )
             
             if updated_vector or updated_graph:
@@ -279,7 +296,8 @@ def sync_confluence_pages(page_urls_or_ids: list[str]) -> dict:
                 doc_id=doc_id,
                 text=page["content"],
                 source_type="confluence",
-                title=title
+                title=title,
+                timestamp=page.get("updated")
             )
             
             # Index in Graph DB
@@ -287,7 +305,8 @@ def sync_confluence_pages(page_urls_or_ids: list[str]) -> dict:
                 doc_id=doc_id,
                 text=page["content"],
                 source_type="confluence",
-                title=title
+                title=title,
+                timestamp=page.get("updated")
             )
             
             if updated_vector or updated_graph:
@@ -305,6 +324,99 @@ def sync_confluence_pages(page_urls_or_ids: list[str]) -> dict:
     }
     print(f"[Indexer] Confluence Sync complete: {summary}")
     return summary
+
+def get_synced_resources() -> dict:
+    """
+    Retrieves all synced resources currently indexed in the Vector DB (ChromaDB),
+    categorized by source type ('file', 'jira', 'confluence').
+    
+    Returns:
+        dict: {
+            "jira": list of dicts (key, summary, status, assignee, chunks),
+            "file": list of dicts (filename, title, chunks),
+            "confluence": list of dicts (id, title, chunks)
+        }
+    """
+    try:
+        collection = get_collection()
+        res = collection.get(include=["metadatas"])
+        
+        jira_docs = {}
+        file_docs = {}
+        conf_docs = {}
+        
+        if res and res.get("metadatas"):
+            for meta in res["metadatas"]:
+                source_type = meta.get("source_type", "file")
+                doc_id = meta.get("doc_id")
+                if not doc_id:
+                    continue
+                title = meta.get("title", doc_id)
+                
+                if source_type == "jira":
+                    if doc_id not in jira_docs:
+                        summary = title
+                        if title.startswith(f"Jira Issue {doc_id}: "):
+                            summary = title.replace(f"Jira Issue {doc_id}: ", "")
+                        elif ": " in title:
+                            summary = title.split(": ", 1)[1]
+                        jira_docs[doc_id] = {
+                            "key": doc_id,
+                            "summary": summary,
+                            "status": meta.get("status", "Unknown"),
+                            "assignee": meta.get("assignee", "Unassigned"),
+                            "timestamp": meta.get("timestamp", "Unknown"),
+                            "chunks": 0
+                        }
+                    jira_docs[doc_id]["chunks"] += 1
+                    
+                elif source_type == "confluence":
+                    if doc_id not in conf_docs:
+                        conf_title = title
+                        if title.startswith("Confluence Page: "):
+                            conf_title = title.replace("Confluence Page: ", "")
+                        conf_id = doc_id.replace("confluence_", "")
+                        conf_docs[doc_id] = {
+                            "id": conf_id,
+                            "title": conf_title,
+                            "timestamp": meta.get("timestamp", "Unknown"),
+                            "chunks": 0
+                        }
+                    conf_docs[doc_id]["chunks"] += 1
+                    
+                else: # file
+                    if doc_id not in file_docs:
+                        file_type = "Test Cases" if "approved_test_cases/" in doc_id else "Specs"
+                        
+                        # Get modification time from disk if possible
+                        from datetime import datetime, timezone
+                        file_ts = meta.get("timestamp", "Unknown")
+                        try:
+                            from config import DOCS_DIR
+                            filepath = Path(DOCS_DIR) / doc_id
+                            if filepath.exists():
+                                mtime = filepath.stat().st_mtime
+                                file_ts = datetime.fromtimestamp(mtime, timezone.utc).isoformat()
+                        except Exception:
+                            pass
+                            
+                        file_docs[doc_id] = {
+                            "filename": doc_id,
+                            "title": title,
+                            "type": file_type,
+                            "timestamp": file_ts,
+                            "chunks": 0
+                        }
+                    file_docs[doc_id]["chunks"] += 1
+                    
+        return {
+            "jira": list(jira_docs.values()),
+            "file": list(file_docs.values()),
+            "confluence": list(conf_docs.values())
+        }
+    except Exception as e:
+        print(f"[Indexer] Error fetching synced resources: {e}")
+        return {"jira": [], "file": [], "confluence": []}
 
 if __name__ == "__main__":
     print("=== Runing Full Local Ingest / Sync Pipeline ===")

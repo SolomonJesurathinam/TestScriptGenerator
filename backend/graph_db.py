@@ -182,7 +182,7 @@ def extract_entities_and_relations(text_chunk: str) -> dict:
         print(f"Warning: OpenRouter entity extraction failed: {e}. Skipping graph details for this chunk.")
         return {"entities": [], "relationships": []}
 
-def upsert_document_to_graph(doc_id: str, text: str, source_type: str, title: str, status: str = None, assignee: str = None) -> bool:
+def upsert_document_to_graph(doc_id: str, text: str, source_type: str, title: str, status: str = None, assignee: str = None, timestamp: str = None) -> bool:
     """
     Calculates the MD5 hash. If it matches the graph's stored hash for this doc_id,
     skips. Otherwise, deletes old nodes, chunks the text, extracts entities and
@@ -220,6 +220,8 @@ def upsert_document_to_graph(doc_id: str, text: str, source_type: str, title: st
         doc_attrs["status"] = status
     if assignee is not None:
         doc_attrs["assignee"] = assignee
+    if timestamp is not None:
+        doc_attrs["timestamp"] = timestamp
     graph.add_node(doc_id, **doc_attrs)
     
     # 4. Ingest Chunks and extract entities/relations

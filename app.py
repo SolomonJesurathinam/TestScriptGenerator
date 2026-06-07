@@ -13,7 +13,25 @@ import backend.graph_db as gdb
 from backend.vector_db import get_collection
 from backend.ranking import retrieve_relevant_context, load_filters
 from backend.generator import get_jira_ticket_details, generate_test_scripts_with_context
-from backend.indexer import sync_local_docs_folder, sync_jira_tickets, sync_confluence_pages
+from backend.indexer import sync_local_docs_folder, sync_jira_tickets, sync_confluence_pages, get_synced_resources
+
+def format_timestamp(ts_str: str) -> str:
+    if not ts_str or ts_str == "Unknown":
+        return "N/A"
+    try:
+        import pandas as pd
+        # Parse and convert to local system timezone
+        dt = pd.to_datetime(ts_str)
+        local_dt = dt.to_pydatetime().astimezone()
+        return local_dt.strftime("%Y-%m-%d %H:%M")
+    except Exception:
+        try:
+            clean_ts = ts_str.replace("T", " ")
+            if "." in clean_ts:
+                clean_ts = clean_ts.split(".")[0]
+            return clean_ts[:16]
+        except Exception:
+            return ts_str
 
 # Page Config
 st.set_page_config(
@@ -28,80 +46,139 @@ st.markdown("""
     <style>
         /* Global Background & Font */
         .stApp {
-            background-color: #0e1117;
-            color: #eceff4;
-            font-family: 'Inter', sans-serif;
+            background-color: #0A0E17;
+            color: #E2E8F0;
+            font-family: 'Inter', 'Outfit', sans-serif;
         }
         
         /* Premium Header Styling */
         .main-header {
-            font-size: 2.5rem;
+            font-size: 2.6rem;
             font-weight: 800;
-            background: linear-gradient(90deg, #00f2fe 0%, #4facfe 100%);
+            background: linear-gradient(90deg, #00f2fe 0%, #4facfe 50%, #a15dfb 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.2rem;
+            letter-spacing: -0.5px;
         }
         .sub-header {
-            font-size: 1rem;
-            color: #8fbcbb;
+            font-size: 1.05rem;
+            color: #94A3B8;
             margin-bottom: 2rem;
+            font-weight: 450;
         }
         
         /* Custom Cards for Context Blocks */
         .context-card {
-            background-color: #1b2b34;
-            border-left: 5px solid #00f2fe;
-            padding: 1rem;
-            border-radius: 6px;
-            margin-bottom: 1rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            background: rgba(30, 41, 59, 0.45);
+            border-left: 4px solid #00f2fe;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.25rem;
+            border-radius: 10px;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+        .context-card:hover {
+            transform: translateY(-2px);
+            border-left-color: #4facfe;
+            box-shadow: 0 12px 20px rgba(0,242,254,0.15);
         }
         .context-title {
-            font-weight: bold;
-            font-size: 1.1rem;
+            font-weight: 700;
+            font-size: 1.15rem;
             color: #00f2fe;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.4rem;
         }
         .context-meta {
             font-size: 0.85rem;
-            color: #81a1c1;
-            margin-bottom: 0.5rem;
+            color: #94A3B8;
+            margin-bottom: 0.75rem;
         }
         .context-text {
             font-size: 0.95rem;
-            line-height: 1.5;
-            color: #eceff4;
+            line-height: 1.6;
+            color: #E2E8F0;
+        }
+
+        /* Glassmorphic custom container card */
+        .glass-card {
+            background: rgba(22, 30, 49, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
         }
 
         /* Sidebar Stats Panel */
         .sidebar-stat-card {
-            background-color: #1e2530;
-            border-radius: 8px;
+            background: rgba(20, 27, 45, 0.7);
+            border-radius: 10px;
             padding: 1rem;
-            border: 1px solid #343d46;
+            border: 1px solid rgba(255, 255, 255, 0.05);
             margin-bottom: 0.8rem;
             text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
         .sidebar-stat-val {
             font-size: 1.8rem;
-            font-weight: bold;
+            font-weight: 800;
             color: #00f2fe;
         }
         .sidebar-stat-label {
             font-size: 0.85rem;
-            color: #8892b0;
+            color: #94A3B8;
+            font-weight: 500;
+        }
+        
+        /* Badges styling */
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: middle;
+            border-radius: 6px;
+            color: #ffffff !important;
+            margin-left: 0.25rem;
+            margin-right: 0.25rem;
         }
         
         /* Buttons styling */
         div.stButton > button {
-            border-radius: 6px;
-            font-weight: bold;
-            transition: all 0.3s ease;
+            border-radius: 8px;
+            font-weight: 700;
+            padding: 0.6rem 1.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: #eceff4;
         }
         div.stButton > button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(0,242,254,0.3);
+            box-shadow: 0 6px 15px rgba(0,242,254,0.15);
+            border-color: #00f2fe;
+            color: #00f2fe;
+        }
+        
+        /* Primary button styling */
+        div.stButton > button[type="primary"] {
+            background: linear-gradient(90deg, #00f2fe 0%, #4facfe 100%) !important;
+            color: #0E1117 !important;
+            border: none !important;
+        }
+        div.stButton > button[type="primary"]:hover {
+            box-shadow: 0 8px 20px rgba(0,242,254,0.45) !important;
+            color: #0E1117 !important;
         }
     </style>
 """, unsafe_allow_html=True)
@@ -125,6 +202,185 @@ def get_db_stats():
         pass
         
     return stats
+
+def render_step_header(step_num, title, status):
+    if status == "active":
+        color = "#00f2fe"
+        bg = "rgba(0, 242, 254, 0.1)"
+        border = "1px solid rgba(0, 242, 254, 0.3)"
+        icon = "🔵"
+        status_lbl = "ACTIVE"
+    elif status == "completed":
+        color = "#10b981"
+        bg = "rgba(16, 185, 129, 0.1)"
+        border = "1px solid rgba(16, 185, 129, 0.3)"
+        icon = "🟢"
+        status_lbl = "COMPLETED"
+    else: # locked
+        color = "#64748b"
+        bg = "rgba(100, 116, 139, 0.05)"
+        border = "1px solid rgba(100, 116, 139, 0.1)"
+        icon = "🔒"
+        status_lbl = "LOCKED"
+        
+    html = f"""
+    <div style="
+        background: {bg};
+        border: {border};
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        margin-top: 1rem;
+        margin-bottom: 0.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    ">
+        <span style="font-weight: bold; color: {color}; font-size: 1.05rem;">
+            {icon} Step {step_num}: {title}
+        </span>
+        <span style="
+            background: rgba(255,255,255,0.05);
+            border: 1px solid {color};
+            border-radius: 4px;
+            font-size: 0.75rem;
+            padding: 0.15rem 0.4rem;
+            color: {color};
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        ">
+            {status_lbl}
+        </span>
+    </div>
+    """
+    st.markdown(html, unsafe_allow_html=True)
+
+def parse_markdown_tables(md_text: str) -> dict:
+    """
+    Parses a markdown string containing markdown tables into pandas DataFrames.
+    Returns:
+        dict: A dictionary mapping sheet names to DataFrames.
+    """
+    import re
+    import pandas as pd
+    
+    lines = [line.strip() for line in md_text.splitlines()]
+    
+    tables = []
+    current_table_rows = []
+    current_title = "Sheet"
+    
+    for line in lines:
+        if line.startswith("#"):
+            if current_table_rows:
+                tables.append((current_title, current_table_rows))
+                current_table_rows = []
+            current_title = line.strip("#").strip()
+        elif line.startswith("|"):
+            if re.match(r'^\|[\s:\-\|]+$', line):
+                continue
+            cells = []
+            for cell in line.split("|")[1:-1]:
+                val = cell.strip()
+                # Clean up <br> tags and replace with newlines for comfortable multiline rendering in Excel
+                val = re.sub(r'\s*<br\s*/?>\s*', '\n', val, flags=re.IGNORECASE)
+                cells.append(val)
+            current_table_rows.append(cells)
+            
+    if current_table_rows:
+        tables.append((current_title, current_table_rows))
+        
+    dfs = {}
+    for title, rows in tables:
+        if len(rows) > 1:
+            headers = rows[0]
+            data = rows[1:]
+            clean_data = []
+            for r in data:
+                if len(r) < len(headers):
+                    r = r + [""] * (len(headers) - len(r))
+                elif len(r) > len(headers):
+                    r = r[:len(headers)]
+                clean_data.append(r)
+                
+            clean_title = re.sub(r'[\\/*?:\[\]]', '', title)[:30]
+            if not clean_title:
+                clean_title = f"Table_{len(dfs)+1}"
+                
+            dfs[clean_title] = pd.DataFrame(clean_data, columns=headers)
+            
+    if not dfs:
+        dfs["Test Cases"] = pd.DataFrame([{"Content": md_text}])
+        
+    return dfs
+
+def dataframes_to_excel_bytes(dfs: dict) -> bytes:
+    import io
+    import pandas as pd
+    from openpyxl.styles import Font, PatternFill, Alignment
+    
+    combined_df = pd.DataFrame()
+    for sheet_name, df in dfs.items():
+        if not df.empty:
+            # Check if the dataframe is a raw text fallback
+            if "Content" in df.columns and len(df.columns) == 1:
+                combined_df = df
+                break
+            if combined_df.empty:
+                combined_df = df
+            else:
+                # Concatenate with alignment
+                combined_df = pd.concat([combined_df, df], ignore_index=True)
+                
+    if combined_df.empty:
+        combined_df = pd.DataFrame([{"Content": "No test cases generated."}])
+        
+    towrite = io.BytesIO()
+    with pd.ExcelWriter(towrite, engine='openpyxl') as writer:
+        combined_df.to_excel(writer, sheet_name="Test Cases", index=False)
+        
+        workbook = writer.book
+        worksheet = writer.sheets["Test Cases"]
+        
+        # Styles for a premium look
+        header_font = Font(name="Segoe UI", size=11, bold=True, color="FFFFFF")
+        header_fill = PatternFill(start_color="1E293B", end_color="1E293B", fill_type="solid") # Dark Slate Header
+        header_alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        
+        cell_font = Font(name="Segoe UI", size=10)
+        cell_alignment = Alignment(vertical="center", wrap_text=True)
+        
+        # Format headers
+        for col_num in range(1, len(combined_df.columns) + 1):
+            cell = worksheet.cell(row=1, column=col_num)
+            cell.font = header_font
+            cell.fill = header_fill
+            cell.alignment = header_alignment
+            
+        # Format data cells and set row height
+        worksheet.row_dimensions[1].height = 28 # Taller header row
+        
+        for r_idx in range(2, worksheet.max_row + 1):
+            worksheet.row_dimensions[r_idx].height = 24 # Comfortable row height
+            for c_idx in range(1, worksheet.max_column + 1):
+                cell = worksheet.cell(row=r_idx, column=c_idx)
+                cell.font = cell_font
+                cell.alignment = cell_alignment
+                
+        # Auto-fit column widths
+        for col in worksheet.columns:
+            max_len = 0
+            col_letter = col[0].column_letter
+            for cell in col:
+                val = str(cell.value or '')
+                # Handle line breaks by measuring the longest line
+                val_lines = val.split('\n')
+                max_len = max(max_len, max(len(l) for l in val_lines) if val_lines else 0)
+            
+            # Set width with bounds to look neat
+            worksheet.column_dimensions[col_letter].width = min(max(max_len + 4, 15), 55)
+            
+    towrite.seek(0)
+    return towrite.getvalue()
 
 # Initialize session state variables
 if "ticket" not in st.session_state:
@@ -199,84 +455,153 @@ st.markdown('<div class="main-header">🧪 GraphRAG Manual Test Script Generator
 st.markdown('<div class="sub-header">Retrieve specs context and generate high-fidelity QA manual test cases</div>', unsafe_allow_html=True)
 
 # Tabs
-tab_gen, tab_explorer, tab_filters = st.tabs(["🚀 Test Case Generator", "🔍 Graph DB Explorer", "⚙️ Retrieval Filters"])
+tab_gen, tab_kb, tab_explorer, tab_filters = st.tabs([
+    "🚀 Test Case Generator", 
+    "📚 Synced Knowledge", 
+    "🔍 Graph DB Explorer", 
+    "⚙️ Retrieval Filters"
+])
 
 # Tab 1: Test Case Generator
 with tab_gen:
     col_input, col_info = st.columns([2, 3])
     
+    # Determine step statuses
+    step1_status = "active"
+    step2_status = "locked"
+    step3_status = "locked"
+
+    if st.session_state.ticket:
+        step1_status = "completed"
+        if st.session_state.context_chunks:
+            step2_status = "completed"
+            step3_status = "active"
+            if st.session_state.generated_testcases:
+                step3_status = "completed"
+        else:
+            step2_status = "active"
+
     with col_input:
-        st.subheader("1. Select Target User Story")
+        # Step 1: Get Story Details
+        render_step_header(1, "Get User Story Details", step1_status)
         ticket_id = st.text_input("Jira Ticket ID", value=st.session_state.current_ticket_id, placeholder="e.g. KAN-4, KAN-6").strip()
         
-        btn_retrieve = st.button("🔍 Retrieve RAG Context", type="primary", use_container_width=True)
+        btn_fetch_story = st.button("🎫 Get Story Details", type="primary", use_container_width=True)
         
-        if btn_retrieve:
+        if btn_fetch_story:
             if ticket_id:
                 st.session_state.current_ticket_id = ticket_id
-                with st.spinner(f"Fetching ticket details & running hybrid retrieval..."):
-                    # Fetch Ticket details
+                # Reset downstream states on a fresh ticket fetch
+                st.session_state.ticket = None
+                st.session_state.context_chunks = None
+                st.session_state.generated_testcases = None
+                
+                with st.spinner(f"Fetching details for {ticket_id}..."):
                     ticket = get_jira_ticket_details(ticket_id)
                     st.session_state.ticket = ticket
-                    
-                    # Run RAG context retrieval
-                    query = f"{ticket['summary']} {ticket['description']}"
-                    context_chunks = retrieve_relevant_context(query, top_n=5)
-                    st.session_state.context_chunks = context_chunks
-                    st.session_state.generated_testcases = None # Reset output on new retrieval
-                    st.success("Context retrieved successfully!")
+                    st.rerun()
             else:
                 st.warning("Please enter a Jira Ticket ID.")
         
         # Display Ticket details if retrieved
         if st.session_state.ticket:
             ticket = st.session_state.ticket
-            st.markdown("---")
-            st.markdown(f"### 🎫 Target Ticket: `{ticket['key']}`")
-            st.write(f"**Summary:** {ticket['summary']}")
-            st.write(f"**Status:** `{ticket['status']}` | **Assignee:** `{ticket['assignee']}`")
+            st.markdown(f"""
+                <div class="glass-card" style="padding: 1rem; border-left: 4px solid #10b981; margin-top: 0.5rem; margin-bottom: 0.5rem;">
+                    <div style="font-weight: bold; color: #10b981; margin-bottom: 0.25rem;">🎫 Target Ticket: {ticket['key']}</div>
+                    <div style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem;">{ticket['summary']}</div>
+                    <div style="font-size: 0.85rem; color: #94a3b8;">
+                        Status: <span class="badge" style="background-color: #3b82f6;">{ticket['status']}</span> | 
+                        Assignee: <span class="badge" style="background-color: #64748b;">{ticket['assignee']}</span>
+                    </div>
+                </div>
+            """, unsafe_allow_html=True)
             
-            with st.expander("Show Ticket Description & Comments"):
+            with st.expander("🔍 Show Story Description & Comments"):
                 st.markdown("**Description:**")
                 st.text(ticket['description'])
                 if ticket.get('comments'):
                     st.markdown("**Comments:**")
                     st.text(ticket['comments'])
-                    
-            # Generator trigger button
-            st.markdown("---")
-            st.subheader("2. Run LLM Test Generator")
-            btn_generate = st.button("⚡ Generate Manual Test Scripts", type="primary", use_container_width=True)
+        
+        # Step 2: Retrieve Specs Context (RAG)
+        render_step_header(2, "Retrieve Specs Context (RAG)", step2_status)
+        if step2_status != "locked":
+            btn_retrieve_rag = st.button("🔍 Retrieve RAG Context", type="primary", use_container_width=True)
+            if btn_retrieve_rag:
+                ticket = st.session_state.ticket
+                st.session_state.generated_testcases = None
+                
+                with st.spinner("Running hybrid PageRank & vector retrieval..."):
+                    query = f"{ticket['summary']} {ticket['description']}"
+                    context_chunks = retrieve_relevant_context(query, top_n=5)
+                    st.session_state.context_chunks = context_chunks
+                    st.rerun()
+        else:
+            st.info("Complete Step 1 to unlock this step.")
             
+        # Step 3: Generate Test Cases
+        render_step_header(3, "Generate Test Cases", step3_status)
+        if step3_status != "locked":
+            btn_generate = st.button("⚡ Generate Manual Test Scripts", type="primary", use_container_width=True)
             if btn_generate:
-                with st.spinner("Calling OpenRouter with RAG context..."):
+                with st.spinner("Generating test cases using OpenRouter..."):
                     try:
                         markdown_output = generate_test_scripts_with_context(
                             st.session_state.ticket,
                             st.session_state.context_chunks
                         )
                         st.session_state.generated_testcases = markdown_output
+                        st.rerun()
                     except Exception as e:
                         st.error(f"Generation failed: {e}")
+        else:
+            st.info("Complete Step 2 to unlock this step.")
 
     with col_info:
         st.subheader("Retrieved Specifications & RAG Context")
         if st.session_state.context_chunks:
-            st.write("Below are the 5 top context segments matching this ticket, ranked by hybrid search:")
+            st.write("Below are the top retrieved context segments matching this ticket, ranked by hybrid search:")
             for idx, chunk in enumerate(st.session_state.context_chunks):
                 title = chunk["metadata"].get("title", "Unknown Source")
                 source_type = chunk["metadata"].get("source_type", "document")
                 score = chunk.get("rrf_score", 0.0)
                 
+                category = chunk.get("category")
+                if not category:
+                    from backend.ranking import is_approved_test_case
+                    category = "approved_test_case" if is_approved_test_case(chunk["metadata"]) else "specification"
+                
+                if category == "approved_test_case":
+                    badge_style = "background-color: #7b2cbf;"
+                    label = "APPROVED TEST CASE"
+                elif source_type == "jira":
+                    badge_style = "background-color: #0052cc;"
+                    label = "JIRA"
+                elif source_type == "confluence":
+                    badge_style = "background-color: #ff5630;"
+                    label = "CONFLUENCE"
+                else:
+                    badge_style = "background-color: #36b37e;"
+                    label = "FILE"
+                
                 st.markdown(f"""
                     <div class="context-card">
                         <div class="context-title">#{idx+1}. {title}</div>
-                        <div class="context-meta">Type: <b>{source_type.upper()}</b> | RRF Score: <b>{score}</b></div>
+                        <div style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.5rem; line-height: 1.6;">
+                            Type: <span class="badge" style="{badge_style}">{label}</span> | 
+                            RRF Score: <b style="color: #00f2fe;">{score}</b> | 
+                            Vector: <b>{chunk.get('vector_score', 0.0)}</b> | 
+                            BM25: <b>{chunk.get('bm25_score', 0.0)}</b> | 
+                            PageRank: <b>{chunk.get('pagerank_score', 0.0)}</b>
+                        </div>
                         <div class="context-text">{chunk['text']}</div>
                     </div>
                 """, unsafe_allow_html=True)
+        elif st.session_state.ticket:
+            st.info("💡 Ticket details loaded. Proceed to Step 2 and click 'Retrieve RAG Context' to load specifications.")
         else:
-            st.info("No context has been retrieved yet. Enter a Jira ID and click 'Retrieve RAG Context' to load specs.")
+            st.info("💡 No context has been retrieved yet. Enter a Jira ID in Step 1 to load ticket details, then retrieve specifications in Step 2.")
 
     # Show Generated Test Cases Full-Width at the bottom
     if st.session_state.generated_testcases:
@@ -285,15 +610,141 @@ with tab_gen:
         st.markdown(st.session_state.generated_testcases)
         
         # Download Action
-        st.download_button(
-            label="💾 Download Test Scripts Markdown",
-            data=st.session_state.generated_testcases,
-            file_name=f"generated_test_cases_{st.session_state.current_ticket_id}.md",
-            mime="text/markdown",
-            use_container_width=True
-        )
+        col_dl_md, col_dl_xlsx = st.columns(2)
+        with col_dl_md:
+            st.download_button(
+                label="💾 Download Test Scripts Markdown",
+                data=st.session_state.generated_testcases,
+                file_name=f"generated_test_cases_{st.session_state.current_ticket_id}.md",
+                mime="text/markdown",
+                use_container_width=True
+            )
+        with col_dl_xlsx:
+            try:
+                # Convert Markdown tables to Excel sheets
+                dfs = parse_markdown_tables(st.session_state.generated_testcases)
+                excel_bytes = dataframes_to_excel_bytes(dfs)
+                st.download_button(
+                    label="📊 Download Test Scripts Excel (XLSX)",
+                    data=excel_bytes,
+                    file_name=f"generated_test_cases_{st.session_state.current_ticket_id}.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    use_container_width=True
+                )
+            except Exception as ex:
+                st.error(f"Failed to generate Excel download: {ex}")
 
-# Tab 2: Graph DB Explorer
+# Tab 2: Synced Knowledge Base
+with tab_kb:
+    st.subheader("📚 Synced Knowledge Base")
+    st.write("Browse resources that have already been indexed in the RAG vector store and are available as context.")
+    
+    # Refresh button
+    btn_refresh = st.button("🔄 Refresh Synced Resources")
+    
+    # Retrieve synced resources
+    synced_resources = get_synced_resources()
+    
+    jira_list = synced_resources.get("jira", [])
+    file_list = synced_resources.get("file", [])
+    confluence_list = synced_resources.get("confluence", [])
+    
+    # Metric cards
+    m_col1, m_col2, m_col3 = st.columns(3)
+    with m_col1:
+        st.markdown(f"""
+            <div class="sidebar-stat-card" style="border-left: 4px solid #0052cc;">
+                <div class="sidebar-stat-val" style="color: #0052cc;">{len(jira_list)}</div>
+                <div class="sidebar-stat-label">Synced Jira Tickets</div>
+            </div>
+        """, unsafe_allow_html=True)
+    with m_col2:
+        st.markdown(f"""
+            <div class="sidebar-stat-card" style="border-left: 4px solid #36b37e;">
+                <div class="sidebar-stat-val" style="color: #36b37e;">{len(file_list)}</div>
+                <div class="sidebar-stat-label">Synced Local Files</div>
+            </div>
+        """, unsafe_allow_html=True)
+    with m_col3:
+        st.markdown(f"""
+            <div class="sidebar-stat-card" style="border-left: 4px solid #ff5630;">
+                <div class="sidebar-stat-val" style="color: #ff5630;">{len(confluence_list)}</div>
+                <div class="sidebar-stat-label">Synced Confluence Pages</div>
+            </div>
+        """, unsafe_allow_html=True)
+        
+    st.markdown("---")
+    
+    # Sub-tabs for each category
+    kb_jira, kb_files, kb_confluence = st.tabs([
+        "🎫 Jira Tickets", 
+        "📁 Local Files", 
+        "🔗 Confluence Pages"
+    ])
+    
+    with kb_jira:
+        st.markdown("### 🎫 Synced Jira Tickets")
+        if jira_list:
+            import pandas as pd
+            df_jira = pd.DataFrame(jira_list)
+            # Create a full URL column for the link config
+            from config import JIRA_URL
+            jira_base = (JIRA_URL or "").rstrip("/")
+            df_jira["Ticket Link"] = df_jira["key"].apply(lambda k: f"{jira_base}/browse/{k}" if jira_base else "")
+            df_jira["Last Updated"] = df_jira["timestamp"].apply(format_timestamp)
+            
+            # Ensure columns are in the correct order
+            df_jira = df_jira[["Ticket Link", "summary", "status", "assignee", "Last Updated", "chunks"]]
+            df_jira.columns = ["Ticket Link", "Summary/Title", "Status", "Assignee", "Last Updated", "Vector Chunks"]
+            
+            st.dataframe(
+                df_jira,
+                use_container_width=True,
+                hide_index=True,
+                column_config={
+                    "Ticket Link": st.column_config.LinkColumn("Ticket Key", display_text=r"browse/([^/]+)")
+                }
+            )
+        else:
+            st.info("No Jira tickets synced yet.")
+            
+    with kb_files:
+        st.markdown("### 📁 Synced Local Files")
+        if file_list:
+            import pandas as pd
+            df_file = pd.DataFrame(file_list)
+            df_file["Last Updated"] = df_file["timestamp"].apply(format_timestamp)
+            df_file = df_file[["filename", "title", "type", "Last Updated", "chunks"]]
+            df_file.columns = ["Filename", "Title", "Type", "Last Updated", "Vector Chunks"]
+            st.dataframe(df_file, use_container_width=True, hide_index=True)
+        else:
+            st.info("No local files synced yet.")
+            
+    with kb_confluence:
+        st.markdown("### 🔗 Synced Confluence Pages")
+        if confluence_list:
+            import pandas as pd
+            df_conf = pd.DataFrame(confluence_list)
+            from config import JIRA_URL
+            jira_base = (JIRA_URL or "").rstrip("/")
+            df_conf["Page Link"] = df_conf["id"].apply(lambda pid: f"{jira_base}/wiki/pages/viewpage.action?pageId={pid}" if jira_base else "")
+            df_conf["Last Updated"] = df_conf["timestamp"].apply(format_timestamp)
+            
+            df_conf = df_conf[["Page Link", "title", "Last Updated", "chunks"]]
+            df_conf.columns = ["Page Link", "Title", "Last Updated", "Vector Chunks"]
+            
+            st.dataframe(
+                df_conf,
+                use_container_width=True,
+                hide_index=True,
+                column_config={
+                    "Page Link": st.column_config.LinkColumn("Page ID", display_text=r"pageId=(.+)")
+                }
+            )
+        else:
+            st.info("No Confluence pages synced yet.")
+
+# Tab 3: Graph DB Explorer
 with tab_explorer:
     st.subheader("🔍 Knowledge Graph Explorer")
     st.write("Browse and search semantic entities and relationships extracted via GraphRAG.")

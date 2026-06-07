@@ -76,15 +76,39 @@ def generate_test_scripts_with_context(ticket: dict, context_chunks: list[dict])
     """
     Assembles prompts and requests test script generation using pre-retrieved context chunks.
     """
-    # Format the context text nicely
-    formatted_context = ""
-    for idx, chunk in enumerate(context_chunks):
+    # Group context chunks by category
+    specs = []
+    test_cases = []
+    for chunk in context_chunks:
+        category = chunk.get("category")
+        if not category:
+            from backend.ranking import is_approved_test_case
+            category = "approved_test_case" if is_approved_test_case(chunk["metadata"]) else "specification"
+            
+        if category == "approved_test_case":
+            test_cases.append(chunk)
+        else:
+            specs.append(chunk)
+
+    # Format specifications context
+    formatted_specs = ""
+    for idx, chunk in enumerate(specs):
         title = chunk["metadata"].get("title", "Unknown Doc")
-        formatted_context += f"--- Context Block #{idx + 1} (Source: {title}) ---\n"
-        formatted_context += f"{chunk['text']}\n\n"
+        formatted_specs += f"--- Specification Block #{idx + 1} (Source: {title}) ---\n"
+        formatted_specs += f"{chunk['text']}\n\n"
         
-    if not formatted_context:
-        formatted_context = "No relevant background documentation or specifications found in the local knowledge base."
+    if not formatted_specs:
+        formatted_specs = "No relevant specifications or business rules found in the local knowledge base.\n"
+        
+    # Format approved test case style examples
+    formatted_style_guides = ""
+    for idx, chunk in enumerate(test_cases):
+        title = chunk["metadata"].get("title", "Unknown Doc")
+        formatted_style_guides += f"--- Approved Test Case Example #{idx + 1} (Source: {title}) ---\n"
+        formatted_style_guides += f"{chunk['text']}\n\n"
+        
+    if not formatted_style_guides:
+        formatted_style_guides = "No previous approved test cases found to use as terminology/style guides.\n"
         
     # 3. Construct System Prompt
     system_prompt = (
@@ -93,14 +117,24 @@ def generate_test_scripts_with_context(ticket: dict, context_chunks: list[dict])
         "and retrieved technical specification documents.\n\n"
         "Instructions:\n"
         "1. DO NOT create junk or filler test cases. Focus on writing meaningful, high-value, "
-        "and actionable scenarios that cover the main logical path, functional boundaries, and error flows.\n"
-        "2. You MUST strictly align your test cases with the retrieved specifications and business rules "
-        "in the Context. If a rule specifies a validation (e.g. password length 8-128 characters, "
+        "and actionable scenarios.\n"
+        "2. You MUST cover all types of manual test cases, including:\n"
+        "   - Happy Path Workflows: Standard user journeys that should succeed.\n"
+        "   - Validation Rules: Testing input field limits, formatting constraints, bounds, and rules.\n"
+        "   - Negative Scenarios: Testing invalid values, error conditions, and user mistakes.\n"
+        "   - Edge Cases & Error Handling: Boundary conditions, system failures, and unexpected behaviors.\n"
+        "   - Security & Access Control: Permissions, unauthorized access blocks, etc.\n"
+        "3. You MUST strictly align your test cases with the retrieved specifications and business rules "
+        "in the Specifications Context. If a rule specifies a validation (e.g. password length 8-128 characters, "
         "or Luhn algorithm for credit cards, or tokenization), your test steps must test those specific bounds, "
         "and your Expected Results must list the exact UI error messages or behaviors defined in the context.\n"
-        "3. Output two separate Markdown tables: one for 'Happy Path Workflows' and one for 'Edge Cases & Error Handling'.\n"
-        "4. The Markdown tables must use these exact columns:\n"
-        "| Test Case ID | Scenario Name | Pre-conditions | Test Steps | Expected Result / UI Error Message |\n\n"
+        "4. Output ALL test cases in a single, unified Markdown table.\n"
+        "5. The Markdown table must use these exact columns:\n"
+        "| Test Case ID | Test Type | Scenario Name | Pre-conditions | Test Steps | Expected Result / UI Error Message |\n\n"
+        "6. In the 'Test Type' column, classify the test case as one of: [Happy Path, Validation, Negative, Edge Case, Security].\n"
+        "7. STRICTLY ENFORCE TERMINOLOGY AND PHRASING CONSISTENCY:\n"
+        "   - Analyze the retrieved style guides under 'STYLE & TERMINOLOGY EXAMPLES (APPROVED TEST CASES)'.\n"
+        "   - You MUST match their terminology, phrasing, and preconditions. For instance, if an approved example uses 'Login to portal' or 'Solomon Portal', do not write 'Sign in to application'. Use the same names and steps for identical actions.\n"
         "Be professional, precise, and avoid verbose descriptions. Keep test steps clear and executable."
     )
     
@@ -114,10 +148,13 @@ def generate_test_scripts_with_context(ticket: dict, context_chunks: list[dict])
         f"Description:\n{ticket['description']}\n\n"
         f"Comments:\n{ticket.get('comments', '')}\n\n"
         f"================================================\n"
-        f"RETRIEVED SPECIFICATIONS & KNOWLEDGE BASE CONTEXT:\n"
-        f"{formatted_context}\n"
+        f"RETRIEVED SPECIFICATIONS & BUSINESS RULES:\n"
+        f"{formatted_specs}"
+        f"================================================\n"
+        f"STYLE & TERMINOLOGY EXAMPLES (APPROVED TEST CASES):\n"
+        f"{formatted_style_guides}"
         f"================================================\n\n"
-        f"Generate the Happy Path and Edge Case manual test script tables now:"
+        f"Generate all manual test cases (Happy Path, Validation, Negative, Edge Case, Security) in a single, unified Markdown table now:"
     )
     
     # 5. Send to OpenRouter LLM client

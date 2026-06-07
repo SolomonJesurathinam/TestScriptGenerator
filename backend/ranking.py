@@ -158,7 +158,13 @@ def reciprocal_rank_fusion(ranked_lists: list[list[str]], k: int = 60) -> list[t
             
     return sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)
 
-def retrieve_relevant_context(query: str, top_n: int = 5) -> list[dict]:
+def is_approved_test_case(meta: dict) -> bool:
+    """Checks if the chunk metadata indicates it is an approved test case."""
+    doc_id = meta.get("doc_id", "")
+    source_type = meta.get("source_type", "")
+    return "approved_test_cases/" in doc_id or source_type == "approved_test_case"
+
+def retrieve_relevant_context(query: str, top_n: int = 5, top_n_test_cases: int = 3) -> list[dict]:
     """
     Unified hybrid GraphRAG search:
     1. Runs Vector search (semantic relevance) via ChromaDB.
@@ -166,23 +172,23 @@ def retrieve_relevant_context(query: str, top_n: int = 5) -> list[dict]:
     3. Runs Personalized PageRank (structural graph relevance) via NetworkX using vector matches as seeds.
     4. Merges ranked outputs using Reciprocal Rank Fusion (RRF).
     5. Retrieves content details for the top merged chunk IDs.
+    6. Splits results into specifications and approved test cases.
     
     Returns:
-        list[dict]: List of chunks sorted by RRF relevance, containing text, metadata, and score.
+        list[dict]: Combined list of specs (up to top_n) and approved test cases (up to top_n_test_cases).
     """
     # --- Step 1: Vector similarity candidates ---
     print(f"[Reranker] Querying Vector similarity for: '{query}'...")
     vector_results = query_top_k(query, k=20)
-    vector_ids = [res["metadata"]["doc_id"] if res["metadata"].get("type") == "document" else res["metadata"]["doc_id"] + f"_chunk_{res['metadata']['chunk_index']}" for res in vector_results]
-    # Wait, some vector metadata might store the direct chunk ID or we can formulate it
-    # Let's get the exact chunk IDs from ChromaDB.
-    # Note: In our vector_db, when we upsert, the chunk IDs are formatted as f"{doc_id}_chunk_{i}".
-    # So we can build the chunk ID from doc_id and chunk_index.
+    
+    # Store vector scores mapped by chunk ID
+    vector_scores = {}
     vector_chunk_ids = []
     for res in vector_results:
         meta = res["metadata"]
         cid = f"{meta['doc_id']}_chunk_{meta['chunk_index']}"
         vector_chunk_ids.append(cid)
+        vector_scores[cid] = res.get("score", 0.0)
 
     # --- Step 2: BM25 keyword candidates ---
     print(f"[Reranker] Generating corpus and scoring via BM25...")
@@ -195,9 +201,11 @@ def retrieve_relevant_context(query: str, top_n: int = 5) -> list[dict]:
             bm25_corpus.append({"id": cid, "text": doc})
             
     bm25_chunk_ids = []
+    bm25_scores_dict = {}
     if bm25_corpus:
         bm25_searcher = BM25(bm25_corpus)
         bm25_scores = bm25_searcher.score(query)
+        bm25_scores_dict = dict(bm25_scores)
         # Filter out chunks with 0 score, only rank active matches
         bm25_chunk_ids = [doc_id for doc_id, score in bm25_scores if score > 0]
 
@@ -207,13 +215,16 @@ def retrieve_relevant_context(query: str, top_n: int = 5) -> list[dict]:
     seed_seeds = vector_chunk_ids[:5]
     pagerank_nodes = query_pagerank(seed_seeds, top_n=25)
     
-    # Filter for nodes representing chunks only
+    # Filter for nodes representing chunks only and store scores
     pagerank_chunk_ids = []
+    pagerank_scores_dict = {}
     for node in pagerank_nodes:
+        node_id = node["node_id"]
+        pagerank_scores_dict[node_id] = node.get("score", 0.0)
         # Check if node matches chunk type
         node_attr = node.get("attributes", {})
         if node_attr.get("type") == "chunk":
-            pagerank_chunk_ids.append(node["node_id"])
+            pagerank_chunk_ids.append(node_id)
 
     # --- Step 4: Reciprocal Rank Fusion ---
     print(f"[Reranker] Fusing lists (Vector size: {len(vector_chunk_ids)}, BM25: {len(bm25_chunk_ids)}, Graph PageRank: {len(pagerank_chunk_ids)}) using RRF...")
@@ -224,7 +235,6 @@ def retrieve_relevant_context(query: str, top_n: int = 5) -> list[dict]:
     ], k=60)
     
     # --- Step 5: Load candidates and apply metadata filters ---
-    # Fetch details for the top 50 fused candidates to apply filters on them
     candidate_ids = [cid for cid, score in fused_results[:50]]
     if not candidate_ids:
         return []
@@ -240,26 +250,37 @@ def retrieve_relevant_context(query: str, top_n: int = 5) -> list[dict]:
     # Load retrieval filters
     filters = load_filters()
     
-    final_ranked_chunks = []
+    specifications = []
+    approved_test_cases = []
+    
     for cid, rrf_score in fused_results[:50]:
-        if len(final_ranked_chunks) >= top_n:
-            break
-            
         if cid in id_to_content:
             doc, meta = id_to_content[cid]
             
             # Run metadata filtering check
             if check_filters(meta, filters):
-                final_ranked_chunks.append({
+                chunk_info = {
                     "chunk_id": cid,
                     "text": doc,
                     "metadata": meta,
-                    "rrf_score": round(rrf_score, 5)
-                })
+                    "rrf_score": round(rrf_score, 5),
+                    "vector_score": round(vector_scores.get(cid, 0.0), 4),
+                    "bm25_score": round(bm25_scores_dict.get(cid, 0.0), 4),
+                    "pagerank_score": round(pagerank_scores_dict.get(cid, 0.0), 5)
+                }
+                
+                if is_approved_test_case(meta):
+                    chunk_info["category"] = "approved_test_case"
+                    approved_test_cases.append(chunk_info)
+                else:
+                    chunk_info["category"] = "specification"
+                    specifications.append(chunk_info)
             else:
                 print(f"[Reranker] Filtering out chunk '{cid}' (Status: {meta.get('status')}, Assignee: {meta.get('assignee')})")
             
-    print(f"[Reranker] Hybrid search complete. Retrieved {len(final_ranked_chunks)} top chunks after filtering.")
+    # Combine top slices from both categories
+    final_ranked_chunks = specifications[:top_n] + approved_test_cases[:top_n_test_cases]
+    print(f"[Reranker] Hybrid search complete. Retrieved {len(specifications[:top_n])} specs and {len(approved_test_cases[:top_n_test_cases])} test cases.")
     return final_ranked_chunks
 
 if __name__ == "__main__":

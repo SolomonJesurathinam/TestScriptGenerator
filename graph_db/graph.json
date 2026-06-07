@@ -5,114 +5,437 @@
   "nodes": [
     {
       "type": "document",
-      "title": "User Authentication Workflow Specs",
-      "source_type": "file",
-      "hash": "8ae346ab9a1143c6dfd3f7ddae9bd6b4",
-      "id": "user_auth_workflow.docx"
+      "title": "Confluence Page: User Authentication & Registration Specs",
+      "source_type": "confluence",
+      "hash": "0832667197c68b2a955ce356df189bdc",
+      "timestamp": "2026-06-06T18:17:39.261Z",
+      "id": "confluence_262145"
     },
     {
       "type": "chunk",
-      "doc_id": "user_auth_workflow.docx",
+      "doc_id": "confluence_262145",
       "chunk_index": 0,
-      "text": "User Authentication Process and Workflow Specs\n1. Overview\nThis document describes the specifications and rules for the user authentication system. All login flows and manual QA validations must follow these parameters.\n2. Password Validation Rules\nThe signup validation rules are detailed in the table below:\n3. Security Requirements\nImportant: If a user enters an incorrect password more than 5 times consecutively, their account must be locked for 15 minutes. The user must receive an email notification.\nField Name | Rule Details | Expected UI Error Message",
-      "id": "user_auth_workflow.docx_chunk_0"
+      "text": "## 1. User Registration Validation Rules\n\nTo register a new account on the E-Commerce portal, users must satisfy the following guidelines:\n\n* Email format: Must match standard pattern (e.g. user@domain.com) and be unique.\n\n* Username: 3 to 20 alphanumeric characters only. No special symbols.\n\n* Age limit: Must be 18 years or older.\n\n## 2. Password Policy\n\nPasswords must be verified according to these strict security policies:\n\n Rule Category\n Details\n Required UI Error Message\n\n | Length\n | Minimum 8 characters, maximum 128 characters.\n | Password must be at least 8 characters long.",
+      "id": "confluence_262145_chunk_0"
+    },
+    {
+      "type": "chunk",
+      "doc_id": "confluence_262145",
+      "chunk_index": 1,
+      "text": "| Length\n | Minimum 8 characters, maximum 128 characters.\n | Password must be at least 8 characters long.\n\n | Complexity\n | Must include: 1 uppercase, 1 lowercase, 1 number, and 1 special character.\n | Password does not meet complexity requirements.\n\n## 3. Account Security\n\nIf a user enters an incorrect password more than 5 times consecutively, their account must be locked for 15 minutes. The user must receive an email notification.",
+      "id": "confluence_262145_chunk_1"
+    },
+    {
+      "type": "entity",
+      "name": "Password",
+      "entity_type": "Data",
+      "description": "A secret string used for user authentication. | Authentication credential.",
+      "id": "PASSWORD"
     },
     {
       "type": "entity",
       "name": "User",
       "entity_type": "Actor",
-      "description": "An individual interacting with the system, requiring authentication. | An individual interacting with the system. | The person interacting with the shipping address page. | The person interacting with the shopping cart. | An individual interacting with the system to find products.",
+      "description": "An individual interacting with the system. | An individual interacting with the shopping cart. | An individual interacting with the system, requiring authentication. | The individual attempting to log in to the Solomon Portal. | An individual interacting with the system to find products.",
       "id": "USER"
     },
     {
       "type": "entity",
-      "name": "Authentication System",
+      "name": "Account",
       "entity_type": "System",
-      "description": "The system responsible for managing user logins and security.",
-      "id": "AUTHENTICATION SYSTEM"
-    },
-    {
-      "type": "entity",
-      "name": "Login Flow",
-      "entity_type": "Process",
-      "description": "The sequence of steps a user takes to log into the system.",
-      "id": "LOGIN FLOW"
-    },
-    {
-      "type": "entity",
-      "name": "QA Validation",
-      "entity_type": "Process",
-      "description": "Manual quality assurance checks for the authentication system.",
-      "id": "QA VALIDATION"
-    },
-    {
-      "type": "entity",
-      "name": "Password Validation Rule",
-      "entity_type": "Rule",
-      "description": "Criteria that a password must meet during signup.",
-      "id": "PASSWORD VALIDATION RULE"
-    },
-    {
-      "type": "entity",
-      "name": "Security Requirement",
-      "entity_type": "Rule",
-      "description": "Mandatory security conditions for the authentication system.",
-      "id": "SECURITY REQUIREMENT"
-    },
-    {
-      "type": "entity",
-      "name": "Account Lock",
-      "entity_type": "Action",
-      "description": "A security measure to temporarily restrict access to a user's account.",
-      "id": "ACCOUNT LOCK"
+      "description": "A user's profile and access within the system.",
+      "id": "ACCOUNT"
     },
     {
       "type": "entity",
       "name": "Email Notification",
       "entity_type": "System",
-      "description": "An automated email sent to the user.",
+      "description": "An automated email sent to inform the user. | An automated email sent to the user.",
       "id": "EMAIL NOTIFICATION"
     },
     {
-      "type": "entity",
-      "name": "UI Error Message",
-      "entity_type": "Component",
-      "description": "A message displayed to the user on the user interface. | Message displayed to the user when a validation rule is not met.",
-      "id": "UI ERROR MESSAGE"
+      "type": "document",
+      "title": "Confluence Page: Shipping Options & Cost Calculations",
+      "source_type": "confluence",
+      "hash": "6d3a0aba1d4daf770db3cb1da92eee5a",
+      "timestamp": "2026-06-06T18:17:41.649Z",
+      "id": "confluence_65841"
     },
     {
       "type": "chunk",
-      "doc_id": "user_auth_workflow.docx",
+      "doc_id": "confluence_65841",
+      "chunk_index": 0,
+      "text": "## 1. Delivery Methods\n\nThe checkout system supports three shipping speeds. Costs are calculated dynamically based on package weight:\n\n Shipping Method\n Cost Calculation\n Delivery Timeframe\n Free Shipping Threshold\n\n | Standard\n | Flat $5.99\n | 3-5 business days\n | Free for orders over $50\n\n | Express\n | Flat $14.99 + $1.00/lb\n | 1-2 business days\n | N/A\n\n | Overnight\n | Flat $29.99 + $2.00/lb\n | Next business day\n | N/A\n\n## 2. Address Validation",
+      "id": "confluence_65841_chunk_0"
+    },
+    {
+      "type": "entity",
+      "name": "Checkout System",
+      "entity_type": "System",
+      "description": "The system responsible for handling the checkout process.",
+      "id": "CHECKOUT SYSTEM"
+    },
+    {
+      "type": "entity",
+      "name": "Shipping Method",
+      "entity_type": "Configuration",
+      "description": "A defined option for delivering packages, each with specific costs and timeframes.",
+      "id": "SHIPPING METHOD"
+    },
+    {
+      "type": "entity",
+      "name": "Cost Calculation",
+      "entity_type": "Rule",
+      "description": "The logic used to determine the shipping cost. | The formula used to determine the shipping price for a given method.",
+      "id": "COST CALCULATION"
+    },
+    {
+      "type": "entity",
+      "name": "Delivery Timeframe",
+      "entity_type": "Configuration",
+      "description": "The estimated duration for package delivery. | The estimated time it takes for an order to be delivered using a specific method.",
+      "id": "DELIVERY TIMEFRAME"
+    },
+    {
+      "type": "entity",
+      "name": "Free Shipping Threshold",
+      "entity_type": "Rule",
+      "description": "The condition under which shipping becomes free.",
+      "id": "FREE SHIPPING THRESHOLD"
+    },
+    {
+      "type": "entity",
+      "name": "Package Weight",
+      "entity_type": "Data",
+      "description": "The weight of the package, used in cost calculation.",
+      "id": "PACKAGE WEIGHT"
+    },
+    {
+      "type": "entity",
+      "name": "Address Validation",
+      "entity_type": "Feature",
+      "description": "A feature to verify the correctness of shipping addresses.",
+      "id": "ADDRESS VALIDATION"
+    },
+    {
+      "type": "chunk",
+      "doc_id": "confluence_65841",
       "chunk_index": 1,
-      "text": "Field Name | Rule Details | Expected UI Error Message\nEmail | Must be unique and match standard email syntax. | Please enter a valid email address.\nPassword Length | Minimum 8 characters, maximum 128 characters. | Password must be at least 8 characters long.\nPassword Complexity | Must contain at least 1 uppercase, 1 lowercase, 1 number, and 1 special character. | Password does not meet complexity requirements.",
-      "id": "user_auth_workflow.docx_chunk_1"
+      "text": "| Overnight\n | Flat $29.99 + $2.00/lb\n | Next business day\n | N/A\n\n## 2. Address Validation\n\nAll shipping addresses must require street, city, state, country, and zip code. Zip code formats must be validated against the selected country format.",
+      "id": "confluence_65841_chunk_1"
     },
     {
       "type": "entity",
-      "name": "Email",
-      "entity_type": "Field",
-      "description": "User's email address field. | The identifier used for customer login.",
-      "id": "EMAIL"
+      "name": "Overnight Shipping",
+      "entity_type": "Service",
+      "description": "A shipping option with a flat rate plus a per-pound charge.",
+      "id": "OVERNIGHT SHIPPING"
     },
     {
       "type": "entity",
-      "name": "Password Length",
-      "entity_type": "Rule",
-      "description": "Rule defining the minimum and maximum length for a password.",
-      "id": "PASSWORD LENGTH"
+      "name": "Shipping Address",
+      "entity_type": "Data Structure",
+      "description": "Information required for delivery, including street, city, state, country, and zip code. | Information provided by the customer for shipping",
+      "id": "SHIPPING ADDRESS"
     },
     {
       "type": "entity",
-      "name": "Password Complexity",
-      "entity_type": "Rule",
-      "description": "Rule defining the required character types for a password.",
-      "id": "PASSWORD COMPLEXITY"
+      "name": "Zip Code",
+      "entity_type": "Data Field",
+      "description": "A postal code that needs validation. | Component of a shipping address, subject to numerical and format validation",
+      "id": "ZIP CODE"
+    },
+    {
+      "type": "entity",
+      "name": "Country",
+      "entity_type": "Data Field",
+      "description": "The country associated with a shipping address, used for zip code format validation. | Required combobox for selecting the country. | Component of a shipping address, selected from a dropdown",
+      "id": "COUNTRY"
     },
     {
       "type": "document",
-      "title": "PCI Compliance Guidelines",
+      "title": "Confluence Page: Billing & Store Credit Policies",
+      "source_type": "confluence",
+      "hash": "ac8eb886c2f5bb335b9985fb053741ba",
+      "timestamp": "2026-06-06T18:17:40.632Z",
+      "id": "confluence_98307"
+    },
+    {
+      "type": "chunk",
+      "doc_id": "confluence_98307",
+      "chunk_index": 0,
+      "text": "## 1. Coupon Code Validation\n\nCoupons applied at checkout must meet these conditions:\n\n* Case-Sensitivity: Coupon codes are case-insensitive (e.g. SAVE10 equals save10). Code must be normalized to uppercase before calling validation API.\n\n* Expiration: Expired or inactive coupons must return error: &quot;This coupon is invalid or expired&quot;.\n\n* Limit: Coupon discount cannot exceed 50% of the total cart subtotal.\n\n## 2. Store Credit Wallet\n\nCustomers can use their wallet store credit to pay for orders:\n\n* Store credit balance is loaded dynamically from the user's wallet table.",
+      "id": "confluence_98307_chunk_0"
+    },
+    {
+      "type": "entity",
+      "name": "Coupon Code",
+      "entity_type": "Data",
+      "description": "A string representing a discount code. | A textbox for entering a coupon code.",
+      "id": "COUPON CODE"
+    },
+    {
+      "type": "entity",
+      "name": "Validation API",
+      "entity_type": "System",
+      "description": "An API responsible for checking the validity of coupon codes.",
+      "id": "VALIDATION API"
+    },
+    {
+      "type": "entity",
+      "name": "Cart Subtotal",
+      "entity_type": "Data",
+      "description": "The total price of items in the shopping cart before discounts.",
+      "id": "CART SUBTOTAL"
+    },
+    {
+      "type": "entity",
+      "name": "Store Credit Wallet",
+      "entity_type": "System",
+      "description": "A system that manages a customer's store credit balance.",
+      "id": "STORE CREDIT WALLET"
+    },
+    {
+      "type": "entity",
+      "name": "Customer",
+      "entity_type": "Actor",
+      "description": "An individual who can use store credit to pay for orders. | An individual who has purchased a product and can submit a review. | An individual who made a purchase and is dissatisfied. | An individual who purchased an item and wants to leave a review and rating. | User who wants to track their order shipment status. | An individual checking out and selecting shipping options. | User checking out and inputting shipping address | An individual who has store credit and wants to apply it to an order.",
+      "id": "CUSTOMER"
+    },
+    {
+      "type": "entity",
+      "name": "Wallet Table",
+      "entity_type": "Data Store",
+      "description": "A database table storing user wallet information and store credit balances. | A database table storing user financial information, including store credit.",
+      "id": "WALLET TABLE"
+    },
+    {
+      "type": "chunk",
+      "doc_id": "confluence_98307",
+      "chunk_index": 1,
+      "text": "* Store credit balance is loaded dynamically from the user's wallet table.\n\n* Store credit can be combined with credit cards to pay the remaining balance.\n\n* Store credit cannot be combined with promotional coupon codes on the same checkout.",
+      "id": "confluence_98307_chunk_1"
+    },
+    {
+      "type": "entity",
+      "name": "Store Credit Balance",
+      "entity_type": "Data",
+      "description": "The current amount of store credit a user possesses. | The remaining amount of store credit a user has.",
+      "id": "STORE CREDIT BALANCE"
+    },
+    {
+      "type": "entity",
+      "name": "Credit Card",
+      "entity_type": "Payment Method",
+      "description": "A financial instrument used for payment. | A payment method allowing users to make purchases on credit. | A payment instrument that can be combined with store credit.",
+      "id": "CREDIT CARD"
+    },
+    {
+      "type": "entity",
+      "name": "Remaining Balance",
+      "entity_type": "Data",
+      "description": "The outstanding amount due after initial payments.",
+      "id": "REMAINING BALANCE"
+    },
+    {
+      "type": "entity",
+      "name": "Promotional Coupon Code",
+      "entity_type": "Rule",
+      "description": "A code offering discounts or special terms. | A discount code that cannot be combined with store credit.",
+      "id": "PROMOTIONAL COUPON CODE"
+    },
+    {
+      "type": "entity",
+      "name": "Checkout",
+      "entity_type": "System",
+      "description": "The process of completing a purchase. | The process where a customer finalizes a purchase. | The process where a customer finalizes their purchase.",
+      "id": "CHECKOUT"
+    },
+    {
+      "type": "document",
+      "title": "checkout_page.aom",
+      "source_type": "file",
+      "hash": "02f46d65199316c98de6cceb1456c30c",
+      "timestamp": "2026-06-06 17:57:33",
+      "id": "checkout_page.aom"
+    },
+    {
+      "type": "chunk",
+      "doc_id": "checkout_page.aom",
+      "chunk_index": 0,
+      "text": "[page] \"Checkout Page\"\n  [heading] \"Order Summary\"\n  [form] \"Coupon Section\"\n    [textbox] \"Coupon Code\" (description: Enter coupon code)\n    [button] \"Apply Coupon\"\n  [button] \"Proceed to Payment\" (required)",
+      "id": "checkout_page.aom_chunk_0"
+    },
+    {
+      "type": "entity",
+      "name": "Checkout Page",
+      "entity_type": "UI Page",
+      "description": "The page where users finalize their order.",
+      "id": "CHECKOUT PAGE"
+    },
+    {
+      "type": "entity",
+      "name": "Order Summary",
+      "entity_type": "UI Component",
+      "description": "A section displaying the details of the user's order.",
+      "id": "ORDER SUMMARY"
+    },
+    {
+      "type": "entity",
+      "name": "Coupon Section",
+      "entity_type": "UI Component",
+      "description": "A form section for applying discount coupons.",
+      "id": "COUPON SECTION"
+    },
+    {
+      "type": "entity",
+      "name": "Apply Coupon Button",
+      "entity_type": "UI Element",
+      "description": "A button to apply the entered coupon code.",
+      "id": "APPLY COUPON BUTTON"
+    },
+    {
+      "type": "entity",
+      "name": "Proceed to Payment Button",
+      "entity_type": "UI Element",
+      "description": "A button to navigate to the payment process, which is required.",
+      "id": "PROCEED TO PAYMENT BUTTON"
+    },
+    {
+      "type": "document",
+      "title": "delivery_shipping_costs.docx",
+      "source_type": "file",
+      "hash": "1e678b82126bb82ab4dfcdf7013297b4",
+      "timestamp": "2026-06-06 18:11:33",
+      "id": "delivery_shipping_costs.docx"
+    },
+    {
+      "type": "chunk",
+      "doc_id": "delivery_shipping_costs.docx",
+      "chunk_index": 0,
+      "text": "Delivery Methods and Shipping Cost Matrix\nThis document details the cost calculations and thresholds for shipping speeds.\nMethod | Cost Calculation | Delivery Timeframe | Free Threshold\nStandard | Flat $5.99 | 3-5 business days | Free for orders over $50\nExpress | Flat $14.99 + $1.00/lb | 1-2 business days | N/A\nOvernight | Flat $29.99 + $2.00/lb | Next business day | N/A",
+      "id": "delivery_shipping_costs.docx_chunk_0"
+    },
+    {
+      "type": "entity",
+      "name": "Delivery Method",
+      "entity_type": "Configuration",
+      "description": "A specific way products can be shipped to a customer.",
+      "id": "DELIVERY METHOD"
+    },
+    {
+      "type": "entity",
+      "name": "Shipping Cost Matrix",
+      "entity_type": "Data Structure",
+      "description": "A table detailing cost calculations and thresholds for different shipping speeds.",
+      "id": "SHIPPING COST MATRIX"
+    },
+    {
+      "type": "entity",
+      "name": "Free Threshold",
+      "entity_type": "Rule",
+      "description": "The order value above which shipping becomes free for a specific method.",
+      "id": "FREE THRESHOLD"
+    },
+    {
+      "type": "entity",
+      "name": "Order",
+      "entity_type": "Entity",
+      "description": "A customer's request for products. | A customer's purchase, which has a total weight and value.",
+      "id": "ORDER"
+    },
+    {
+      "type": "document",
+      "title": "guest_checkout_rules.txt",
+      "source_type": "file",
+      "hash": "eee12b4b656915e4069ce3e3701e42cd",
+      "timestamp": "2026-06-06 18:11:33",
+      "id": "guest_checkout_rules.txt"
+    },
+    {
+      "type": "chunk",
+      "doc_id": "guest_checkout_rules.txt",
+      "chunk_index": 0,
+      "text": "Guest Checkout System Requirements\n\n1. Access Gate:\nUser must have the option to \"Checkout as Guest\" without creating password.\n\n2. Invoice & Conversion:\n- After checkout, send order confirmation to guest email.\n- Display a button on the confirmation page: \"Save my details for next time\" (asks for password).\n- If guest converts, load the guest shipping address as their default profile address.",
+      "id": "guest_checkout_rules.txt_chunk_0"
+    },
+    {
+      "type": "entity",
+      "name": "Guest Checkout",
+      "entity_type": "Feature",
+      "description": "Option for users to complete a purchase without creating an account.",
+      "id": "GUEST CHECKOUT"
+    },
+    {
+      "type": "entity",
+      "name": "Order Confirmation",
+      "entity_type": "System",
+      "description": "A system component responsible for sending order details.",
+      "id": "ORDER CONFIRMATION"
+    },
+    {
+      "type": "entity",
+      "name": "Guest Email",
+      "entity_type": "Data",
+      "description": "Email address provided by a guest user. | Email address provided by a guest shopper.",
+      "id": "GUEST EMAIL"
+    },
+    {
+      "type": "entity",
+      "name": "Confirmation Page",
+      "entity_type": "UI",
+      "description": "Web page displayed after a successful checkout.",
+      "id": "CONFIRMATION PAGE"
+    },
+    {
+      "type": "entity",
+      "name": "Save Details Button",
+      "entity_type": "UI",
+      "description": "User interface element to save guest details for future use.",
+      "id": "SAVE DETAILS BUTTON"
+    },
+    {
+      "type": "entity",
+      "name": "Guest Conversion",
+      "entity_type": "Action",
+      "description": "The process of a guest user creating a permanent account.",
+      "id": "GUEST CONVERSION"
+    },
+    {
+      "type": "entity",
+      "name": "Guest Shipping Address",
+      "entity_type": "Data",
+      "description": "Shipping address provided by a guest user during checkout.",
+      "id": "GUEST SHIPPING ADDRESS"
+    },
+    {
+      "type": "entity",
+      "name": "Default Profile Address",
+      "entity_type": "Data",
+      "description": "The primary shipping address associated with a user's account.",
+      "id": "DEFAULT PROFILE ADDRESS"
+    },
+    {
+      "type": "document",
+      "title": "order_tracking_page.aom",
+      "source_type": "file",
+      "hash": "f29de0f56a822435b032c0834ecbf122",
+      "timestamp": "2026-06-06 18:11:33",
+      "id": "order_tracking_page.aom"
+    },
+    {
+      "type": "chunk",
+      "doc_id": "order_tracking_page.aom",
+      "chunk_index": 0,
+      "text": "[page] \"Order Tracking\"\n  [heading] \"Order Status Tracking\"\n  [status] \"Active shipment tracker\"\n  [text] \"Carrier status description\"\n  [link] \"Carrier Tracking Link\" (description: External redirect to carrier tracking)\n  [button] \"Contact Customer Support\"",
+      "id": "order_tracking_page.aom_chunk_0"
+    },
+    {
+      "type": "document",
+      "title": "pci_compliance_guidelines.md",
       "source_type": "file",
       "hash": "fd54122d774ff9c35b489f1163b1d1b9",
+      "timestamp": "2026-06-06 18:11:33",
       "id": "pci_compliance_guidelines.md"
     },
     {
@@ -140,7 +463,7 @@
       "type": "entity",
       "name": "CVV",
       "entity_type": "Data",
-      "description": "Card Verification Value. | Card Verification Value, a security code on the credit card.",
+      "description": "Card Verification Value.",
       "id": "CVV"
     },
     {
@@ -210,7 +533,7 @@
       "type": "entity",
       "name": "Expiry Date",
       "entity_type": "Data",
-      "description": "The expiration date of a credit card. | The date after which a credit card is no longer valid.",
+      "description": "The expiration date of a credit card.",
       "id": "EXPIRY DATE"
     },
     {
@@ -222,317 +545,10 @@
     },
     {
       "type": "document",
-      "title": "Store Credit Rules",
-      "source_type": "file",
-      "hash": "8e457e4f4d31e7504ddd476834cbf84c",
-      "id": "store_credit_rules.txt"
-    },
-    {
-      "type": "chunk",
-      "doc_id": "store_credit_rules.txt",
-      "chunk_index": 0,
-      "text": "Store Credit Usage Policies\n\n1. Balance Check:\nStore credit must be loaded dynamically from the user's wallet table.\n\n2. Combination and Exclusions:\n- Store credit CAN be combined with Credit Cards or Debit Cards to pay order balance.\n- Store credit CANNOT be combined with any coupon codes or promotional discounts.\n\n3. Calculation rules:\n- If Order Total <= Store Credit: Order Balance = $0, Store Credit Balance = Store Credit - Order Total.\n- If Order Total > Store Credit: Order Balance = Order Total - Store Credit, Store Credit Balance = $0.",
-      "id": "store_credit_rules.txt_chunk_0"
-    },
-    {
-      "type": "entity",
-      "name": "Store Credit",
-      "entity_type": "Financial Instrument",
-      "description": "A form of credit issued by the store that can be used for purchases. | Refunding money as credit for future purchases. | A balance held by a customer that can be applied to an order.",
-      "id": "STORE CREDIT"
-    },
-    {
-      "type": "entity",
-      "name": "User Wallet Table",
-      "entity_type": "Data Store",
-      "description": "A database table storing user-specific financial information, including store credit.",
-      "id": "USER WALLET TABLE"
-    },
-    {
-      "type": "entity",
-      "name": "Credit Card",
-      "entity_type": "Financial Instrument",
-      "description": "A payment method allowing users to make purchases on credit. | A payment instrument that can be combined with store credit. | The payment method chosen by the customer.",
-      "id": "CREDIT CARD"
-    },
-    {
-      "type": "entity",
-      "name": "Debit Card",
-      "entity_type": "Financial Instrument",
-      "description": "A payment method allowing users to make purchases directly from their bank account.",
-      "id": "DEBIT CARD"
-    },
-    {
-      "type": "entity",
-      "name": "Order Balance",
-      "entity_type": "Financial Concept",
-      "description": "The remaining amount due for an order after applying payments or discounts.",
-      "id": "ORDER BALANCE"
-    },
-    {
-      "type": "entity",
-      "name": "Coupon Code",
-      "entity_type": "Discount Mechanism",
-      "description": "A code providing a discount on an order. | A textbox for entering a coupon code.",
-      "id": "COUPON CODE"
-    },
-    {
-      "type": "entity",
-      "name": "Promotional Discount",
-      "entity_type": "Discount Mechanism",
-      "description": "A general discount applied to an order as part of a promotion.",
-      "id": "PROMOTIONAL DISCOUNT"
-    },
-    {
-      "type": "entity",
-      "name": "Order Total",
-      "entity_type": "Financial Concept",
-      "description": "The total cost of an order before any payments or discounts are applied. | The total cost of a customer's order.",
-      "id": "ORDER TOTAL"
-    },
-    {
-      "type": "entity",
-      "name": "Store Credit Balance",
-      "entity_type": "Financial Concept",
-      "description": "The remaining amount of store credit a user has.",
-      "id": "STORE CREDIT BALANCE"
-    },
-    {
-      "type": "document",
-      "title": "checkout_page.aom",
-      "source_type": "file",
-      "hash": "02f46d65199316c98de6cceb1456c30c",
-      "id": "checkout_page.aom"
-    },
-    {
-      "type": "chunk",
-      "doc_id": "checkout_page.aom",
-      "chunk_index": 0,
-      "text": "[page] \"Checkout Page\"\n  [heading] \"Order Summary\"\n  [form] \"Coupon Section\"\n    [textbox] \"Coupon Code\" (description: Enter coupon code)\n    [button] \"Apply Coupon\"\n  [button] \"Proceed to Payment\" (required)",
-      "id": "checkout_page.aom_chunk_0"
-    },
-    {
-      "type": "entity",
-      "name": "Checkout Page",
-      "entity_type": "UI Page",
-      "description": "The page where users finalize their order. | The page where customers finalize their order and can apply discounts. | The page where the user is redirected after a successful login.",
-      "id": "CHECKOUT PAGE"
-    },
-    {
-      "type": "entity",
-      "name": "Order Summary",
-      "entity_type": "UI Component",
-      "description": "A section displaying the details of the user's order.",
-      "id": "ORDER SUMMARY"
-    },
-    {
-      "type": "entity",
-      "name": "Coupon Section",
-      "entity_type": "UI Component",
-      "description": "A form section for applying discount coupons.",
-      "id": "COUPON SECTION"
-    },
-    {
-      "type": "entity",
-      "name": "Apply Coupon Button",
-      "entity_type": "UI Element",
-      "description": "A button to apply the entered coupon code.",
-      "id": "APPLY COUPON BUTTON"
-    },
-    {
-      "type": "entity",
-      "name": "Proceed to Payment Button",
-      "entity_type": "UI Element",
-      "description": "A button to navigate to the payment process, which is required.",
-      "id": "PROCEED TO PAYMENT BUTTON"
-    },
-    {
-      "type": "document",
-      "title": "delivery_shipping_costs.docx",
-      "source_type": "file",
-      "hash": "1e678b82126bb82ab4dfcdf7013297b4",
-      "id": "delivery_shipping_costs.docx"
-    },
-    {
-      "type": "chunk",
-      "doc_id": "delivery_shipping_costs.docx",
-      "chunk_index": 0,
-      "text": "Delivery Methods and Shipping Cost Matrix\nThis document details the cost calculations and thresholds for shipping speeds.\nMethod | Cost Calculation | Delivery Timeframe | Free Threshold\nStandard | Flat $5.99 | 3-5 business days | Free for orders over $50\nExpress | Flat $14.99 + $1.00/lb | 1-2 business days | N/A\nOvernight | Flat $29.99 + $2.00/lb | Next business day | N/A",
-      "id": "delivery_shipping_costs.docx_chunk_0"
-    },
-    {
-      "type": "entity",
-      "name": "Delivery Method",
-      "entity_type": "Configuration",
-      "description": "A specific way products can be shipped to a customer.",
-      "id": "DELIVERY METHOD"
-    },
-    {
-      "type": "entity",
-      "name": "Shipping Cost Matrix",
-      "entity_type": "Data Structure",
-      "description": "A table detailing cost calculations and thresholds for different shipping speeds.",
-      "id": "SHIPPING COST MATRIX"
-    },
-    {
-      "type": "entity",
-      "name": "Cost Calculation",
-      "entity_type": "Rule",
-      "description": "The formula used to determine the shipping price for a given method.",
-      "id": "COST CALCULATION"
-    },
-    {
-      "type": "entity",
-      "name": "Delivery Timeframe",
-      "entity_type": "Attribute",
-      "description": "The estimated time it takes for an order to be delivered using a specific method.",
-      "id": "DELIVERY TIMEFRAME"
-    },
-    {
-      "type": "entity",
-      "name": "Free Threshold",
-      "entity_type": "Rule",
-      "description": "The order value above which shipping becomes free for a specific method.",
-      "id": "FREE THRESHOLD"
-    },
-    {
-      "type": "entity",
-      "name": "Order",
-      "entity_type": "Entity",
-      "description": "A customer's request for products. | A customer's purchase, which has a total weight and value. | The result of a successful payment and checkout process. | The items a customer intends to purchase.",
-      "id": "ORDER"
-    },
-    {
-      "type": "document",
-      "title": "guest_checkout_rules.txt",
-      "source_type": "file",
-      "hash": "eee12b4b656915e4069ce3e3701e42cd",
-      "id": "guest_checkout_rules.txt"
-    },
-    {
-      "type": "chunk",
-      "doc_id": "guest_checkout_rules.txt",
-      "chunk_index": 0,
-      "text": "Guest Checkout System Requirements\n\n1. Access Gate:\nUser must have the option to \"Checkout as Guest\" without creating password.\n\n2. Invoice & Conversion:\n- After checkout, send order confirmation to guest email.\n- Display a button on the confirmation page: \"Save my details for next time\" (asks for password).\n- If guest converts, load the guest shipping address as their default profile address.",
-      "id": "guest_checkout_rules.txt_chunk_0"
-    },
-    {
-      "type": "entity",
-      "name": "Guest Checkout",
-      "entity_type": "Feature",
-      "description": "Option for users to complete a purchase without creating an account.",
-      "id": "GUEST CHECKOUT"
-    },
-    {
-      "type": "entity",
-      "name": "Password",
-      "entity_type": "Data",
-      "description": "Authentication credential. | The secret key used for customer authentication.",
-      "id": "PASSWORD"
-    },
-    {
-      "type": "entity",
-      "name": "Order Confirmation",
-      "entity_type": "System",
-      "description": "A system component responsible for sending order details.",
-      "id": "ORDER CONFIRMATION"
-    },
-    {
-      "type": "entity",
-      "name": "Guest Email",
-      "entity_type": "Data",
-      "description": "Email address provided by a guest user. | Email address provided by a guest shopper.",
-      "id": "GUEST EMAIL"
-    },
-    {
-      "type": "entity",
-      "name": "Confirmation Page",
-      "entity_type": "UI",
-      "description": "Web page displayed after a successful checkout.",
-      "id": "CONFIRMATION PAGE"
-    },
-    {
-      "type": "entity",
-      "name": "Save Details Button",
-      "entity_type": "UI",
-      "description": "User interface element to save guest details for future use.",
-      "id": "SAVE DETAILS BUTTON"
-    },
-    {
-      "type": "entity",
-      "name": "Guest Conversion",
-      "entity_type": "Action",
-      "description": "The process of a guest user creating a permanent account.",
-      "id": "GUEST CONVERSION"
-    },
-    {
-      "type": "entity",
-      "name": "Guest Shipping Address",
-      "entity_type": "Data",
-      "description": "Shipping address provided by a guest user during checkout.",
-      "id": "GUEST SHIPPING ADDRESS"
-    },
-    {
-      "type": "entity",
-      "name": "Default Profile Address",
-      "entity_type": "Data",
-      "description": "The primary shipping address associated with a user's account.",
-      "id": "DEFAULT PROFILE ADDRESS"
-    },
-    {
-      "type": "document",
-      "title": "order_tracking_page.aom",
-      "source_type": "file",
-      "hash": "f29de0f56a822435b032c0834ecbf122",
-      "id": "order_tracking_page.aom"
-    },
-    {
-      "type": "chunk",
-      "doc_id": "order_tracking_page.aom",
-      "chunk_index": 0,
-      "text": "[page] \"Order Tracking\"\n  [heading] \"Order Status Tracking\"\n  [status] \"Active shipment tracker\"\n  [text] \"Carrier status description\"\n  [link] \"Carrier Tracking Link\" (description: External redirect to carrier tracking)\n  [button] \"Contact Customer Support\"",
-      "id": "order_tracking_page.aom_chunk_0"
-    },
-    {
-      "type": "entity",
-      "name": "Order Tracking Page",
-      "entity_type": "System",
-      "description": "A page displaying order status information.",
-      "id": "ORDER TRACKING PAGE"
-    },
-    {
-      "type": "entity",
-      "name": "Order Status",
-      "entity_type": "Data",
-      "description": "The current status of an order. | The current state of a customer's order, which must be 'Delivered' for review submission. | The current state of an order within its lifecycle.",
-      "id": "ORDER STATUS"
-    },
-    {
-      "type": "entity",
-      "name": "Carrier Status Description",
-      "entity_type": "Data",
-      "description": "Textual description provided by the carrier regarding the shipment status.",
-      "id": "CARRIER STATUS DESCRIPTION"
-    },
-    {
-      "type": "entity",
-      "name": "Carrier Tracking Link",
-      "entity_type": "System",
-      "description": "An external link to the carrier's tracking page. | URL provided by shipping carriers (FedEx/UPS/DHL) to track a package.",
-      "id": "CARRIER TRACKING LINK"
-    },
-    {
-      "type": "entity",
-      "name": "Customer Support",
-      "entity_type": "System",
-      "description": "A service for customers to get assistance.",
-      "id": "CUSTOMER SUPPORT"
-    },
-    {
-      "type": "document",
       "title": "refund_policy.docx",
       "source_type": "file",
       "hash": "2baf83875a9c52165e3e529b1cf28ad8",
+      "timestamp": "2026-06-06 18:11:33",
       "id": "refund_policy.docx"
     },
     {
@@ -551,64 +567,71 @@
     },
     {
       "type": "entity",
-      "name": "Refund Policy",
+      "name": "Refund",
       "entity_type": "Policy",
-      "description": "A policy governing the refund process for products.",
-      "id": "REFUND POLICY"
+      "description": "A policy governing the refund process for returned products.",
+      "id": "REFUND"
     },
     {
       "type": "entity",
       "name": "Condition Type",
       "entity_type": "Attribute",
-      "description": "The specific condition of the item being returned.",
+      "description": "The specific state or reason for a product return.",
       "id": "CONDITION TYPE"
     },
     {
       "type": "entity",
       "name": "Return Window",
       "entity_type": "Attribute",
-      "description": "The timeframe within which a product can be returned.",
+      "description": "The time period within which a product can be returned.",
       "id": "RETURN WINDOW"
     },
     {
       "type": "entity",
       "name": "Refund Method",
       "entity_type": "Attribute",
-      "description": "The method used to issue a refund.",
+      "description": "The way in which a refund is issued.",
       "id": "REFUND METHOD"
     },
     {
       "type": "entity",
       "name": "Standard Return",
-      "entity_type": "Condition",
-      "description": "A typical product return scenario.",
+      "entity_type": "Condition Type",
+      "description": "A common type of product return.",
       "id": "STANDARD RETURN"
     },
     {
       "type": "entity",
       "name": "Damaged / Wrong Item",
-      "entity_type": "Condition",
-      "description": "A product return scenario where the item is damaged or incorrect.",
+      "entity_type": "Condition Type",
+      "description": "A specific condition for returning a product due to damage or incorrect item.",
       "id": "DAMAGED / WRONG ITEM"
     },
     {
       "type": "entity",
       "name": "Holiday Returns",
-      "entity_type": "Condition",
-      "description": "An extended return policy specific to the holiday season.",
+      "entity_type": "Condition Type",
+      "description": "An extended return policy applicable during the holiday season.",
       "id": "HOLIDAY RETURNS"
     },
     {
       "type": "entity",
       "name": "Original Payment Method",
-      "entity_type": "Method",
-      "description": "Refunding money to the original payment source. | The financial instrument used for the initial purchase.",
+      "entity_type": "Refund Method",
+      "description": "Refunding the amount to the original payment source. | The financial instrument used for the initial purchase.",
       "id": "ORIGINAL PAYMENT METHOD"
     },
     {
       "type": "entity",
+      "name": "Store Credit",
+      "entity_type": "Refund Method",
+      "description": "Refunding the amount as credit for future purchases. | A form of credit issued by the store that can be used for purchases. | A balance held by a customer that can be applied to an order.",
+      "id": "STORE CREDIT"
+    },
+    {
+      "type": "entity",
       "name": "Free Prepaid Shipping Label",
-      "entity_type": "Feature",
+      "entity_type": "Service",
       "description": "A shipping label provided at no cost for returns.",
       "id": "FREE PREPAID SHIPPING LABEL"
     },
@@ -617,6 +640,7 @@
       "title": "reviews_policy.md",
       "source_type": "file",
       "hash": "a3775016d1c0f45485d21b626521095c",
+      "timestamp": "2026-06-06 18:11:33",
       "id": "reviews_policy.md"
     },
     {
@@ -628,17 +652,17 @@
     },
     {
       "type": "entity",
-      "name": "Customer",
-      "entity_type": "Actor",
-      "description": "An individual who has purchased a product and can submit a review. | An individual who made a purchase and is dissatisfied. | An individual who purchased an item and wants to leave a review and rating. | User who wants to track their order shipment status. | An individual checking out and selecting shipping options. | User checking out and inputting shipping address | An individual who has store credit and wants to apply it to an order. | The user who places an order. | The user initiating the payment process. | User who wants to apply discount coupons.",
-      "id": "CUSTOMER"
+      "name": "Product",
+      "entity_type": "Entity",
+      "description": "An item that a customer can purchase and review. | An item available in the product catalog, with attributes like title, tags, description, category, price, and rating. | An item available for purchase.",
+      "id": "PRODUCT"
     },
     {
       "type": "entity",
-      "name": "Product",
-      "entity_type": "Entity",
-      "description": "An item that a customer can purchase and review. | An item available for sale with attributes like price and rating. | An item that can be added to the cart. | An item available in the product catalog, with titles, tags, descriptions, category, price, and rating. | An item available for purchase.",
-      "id": "PRODUCT"
+      "name": "Order Status",
+      "entity_type": "Attribute",
+      "description": "The current state of a customer's order, which must be 'Delivered' for review submission. | The current state of an order within its lifecycle.",
+      "id": "ORDER STATUS"
     },
     {
       "type": "entity",
@@ -658,7 +682,7 @@
       "type": "entity",
       "name": "Star Rating",
       "entity_type": "Attribute",
-      "description": "A numerical rating from 1 to 5 included in a review. | A numerical rating from 1 to 5 stars given by a customer as part of a review.",
+      "description": "A numerical rating from 1 to 5 included in a review. | A numerical rating (1-5 stars) given as part of a review.",
       "id": "STAR RATING"
     },
     {
@@ -701,6 +725,7 @@
       "title": "search_filter_specs.docx",
       "source_type": "file",
       "hash": "0ac1ba67216a3ad36f0b70af79b16e65",
+      "timestamp": "2026-06-06 18:11:33",
       "id": "search_filter_specs.docx"
     },
     {
@@ -714,13 +739,13 @@
       "type": "entity",
       "name": "Product Search",
       "entity_type": "System",
-      "description": "System responsible for searching and filtering products.",
+      "description": "The system responsible for searching and filtering products.",
       "id": "PRODUCT SEARCH"
     },
     {
       "type": "entity",
       "name": "Filter Category",
-      "entity_type": "Rule",
+      "entity_type": "Component",
       "description": "A type of filter applied to product search results.",
       "id": "FILTER CATEGORY"
     },
@@ -728,42 +753,71 @@
       "type": "entity",
       "name": "Category Filter",
       "entity_type": "Component",
-      "description": "Filter control for product categories. | A filter option to narrow down products by category.",
+      "description": "A specific filter for product categories like Electronics or Clothing. | A filter option to narrow down products by category.",
       "id": "CATEGORY FILTER"
     },
     {
       "type": "entity",
       "name": "Price Range Filter",
       "entity_type": "Component",
-      "description": "Filter control for product price ranges. | A filter option to narrow down products by price range.",
+      "description": "A filter for products based on their price range. | A filter option to narrow down products by price range.",
       "id": "PRICE RANGE FILTER"
     },
     {
       "type": "entity",
       "name": "Customer Rating Filter",
       "entity_type": "Component",
-      "description": "Filter control for product customer ratings.",
+      "description": "A filter for products based on their average customer rating.",
       "id": "CUSTOMER RATING FILTER"
     },
     {
       "type": "entity",
       "name": "Search Results",
       "entity_type": "Data",
-      "description": "The output of a product search operation.",
+      "description": "The output of a product search, which can be filtered.",
       "id": "SEARCH RESULTS"
     },
     {
       "type": "entity",
-      "name": "Department",
+      "name": "Departments",
       "entity_type": "Data",
-      "description": "A classification for products (e.g., Electronics, Clothing).",
-      "id": "DEPARTMENT"
+      "description": "Categories like Electronics, Clothing used for filtering.",
+      "id": "DEPARTMENTS"
+    },
+    {
+      "type": "entity",
+      "name": "Minimum Price",
+      "entity_type": "Data",
+      "description": "The lower bound for the price range filter.",
+      "id": "MINIMUM PRICE"
+    },
+    {
+      "type": "entity",
+      "name": "Maximum Price",
+      "entity_type": "Data",
+      "description": "The upper bound for the price range filter.",
+      "id": "MAXIMUM PRICE"
+    },
+    {
+      "type": "entity",
+      "name": "Average Rating",
+      "entity_type": "Data",
+      "description": "The average customer rating of a product.",
+      "id": "AVERAGE RATING"
+    },
+    {
+      "type": "entity",
+      "name": "Selected Star Value",
+      "entity_type": "Data",
+      "description": "The minimum star rating chosen by the user for filtering.",
+      "id": "SELECTED STAR VALUE"
     },
     {
       "type": "document",
       "title": "shipping_address_page.aom",
       "source_type": "file",
       "hash": "fd906b2a66a2a6b9eeaaeb63b97e45e4",
+      "timestamp": "2026-06-06 18:11:33",
       "id": "shipping_address_page.aom"
     },
     {
@@ -782,51 +836,44 @@
     },
     {
       "type": "entity",
-      "name": "Full Name Textbox",
-      "entity_type": "UI Component",
-      "description": "Input field for the user's full name, required.",
-      "id": "FULL NAME TEXTBOX"
+      "name": "Full Name",
+      "entity_type": "Input Field",
+      "description": "Required text input for the user's full name.",
+      "id": "FULL NAME"
     },
     {
       "type": "entity",
-      "name": "Street Address Textbox",
-      "entity_type": "UI Component",
-      "description": "Input field for the street address, required.",
-      "id": "STREET ADDRESS TEXTBOX"
+      "name": "Street Address",
+      "entity_type": "Input Field",
+      "description": "Required text input for the street address.",
+      "id": "STREET ADDRESS"
     },
     {
       "type": "entity",
-      "name": "City Textbox",
-      "entity_type": "UI Component",
-      "description": "Input field for the city, required.",
-      "id": "CITY TEXTBOX"
+      "name": "City",
+      "entity_type": "Input Field",
+      "description": "Required text input for the city. | Component of a shipping address",
+      "id": "CITY"
     },
     {
       "type": "entity",
-      "name": "Country Combobox",
-      "entity_type": "UI Component",
-      "description": "Dropdown for selecting the country, required.",
-      "id": "COUNTRY COMBOBOX"
+      "name": "State/Province",
+      "entity_type": "Input Field",
+      "description": "Optional text input for the state or province.",
+      "id": "STATE/PROVINCE"
     },
     {
       "type": "entity",
-      "name": "State/Province Textbox",
-      "entity_type": "UI Component",
-      "description": "Input field for the state or province.",
-      "id": "STATE/PROVINCE TEXTBOX"
-    },
-    {
-      "type": "entity",
-      "name": "ZIP/Postal Code Textbox",
-      "entity_type": "UI Component",
-      "description": "Input field for the ZIP or postal code, required, can be numeric or alphanumeric.",
-      "id": "ZIP/POSTAL CODE TEXTBOX"
+      "name": "ZIP/Postal Code",
+      "entity_type": "Input Field",
+      "description": "Required text input for the ZIP or postal code, can be numeric or alphanumeric.",
+      "id": "ZIP/POSTAL CODE"
     },
     {
       "type": "entity",
       "name": "Submit Address Button",
       "entity_type": "UI Component",
-      "description": "Button to submit the entered address information.",
+      "description": "Button to submit the entered shipping address.",
       "id": "SUBMIT ADDRESS BUTTON"
     },
     {
@@ -834,6 +881,7 @@
       "title": "shopping_cart_rules.md",
       "source_type": "file",
       "hash": "c96e2cb325393fcb5c3408721a0f727d",
+      "timestamp": "2026-06-06 18:11:33",
       "id": "shopping_cart_rules.md"
     },
     {
@@ -846,16 +894,16 @@
     {
       "type": "entity",
       "name": "Item",
-      "entity_type": "Data",
-      "description": "A product available for purchase in the shopping cart. | The physical product that was purchased and is being returned. | A product that a customer has purchased.",
+      "entity_type": "Entity",
+      "description": "A product available for purchase in the shopping cart. | A product that a customer has purchased.",
       "id": "ITEM"
     },
     {
       "type": "entity",
-      "name": "Quantity",
-      "entity_type": "Attribute",
-      "description": "The number of units of a specific item.",
-      "id": "QUANTITY"
+      "name": "Shopping Cart",
+      "entity_type": "System",
+      "description": "A collection of items selected by a user for purchase. | A system component that holds items selected by the shopper for purchase.",
+      "id": "SHOPPING CART"
     },
     {
       "type": "entity",
@@ -866,58 +914,231 @@
     },
     {
       "type": "entity",
-      "name": "Error Message",
-      "entity_type": "UI Element",
-      "description": "A message displayed to the user when an action cannot be completed. | Feedback displayed for unrecognized addresses | A message displayed to the user when card verification fails. | A message displayed to the user when login credentials are incorrect.",
-      "id": "ERROR MESSAGE"
-    },
-    {
-      "type": "entity",
       "name": "Subtotal",
       "entity_type": "Data",
-      "description": "The current total cost of all items in the cart before shipping and taxes. | The calculated cost of all items in the cart before taxes or shipping.",
+      "description": "The current monetary value of all items in the shopping cart. | The calculated cost of all items in the shopping cart before taxes or shipping.",
       "id": "SUBTOTAL"
     },
     {
       "type": "entity",
-      "name": "Page",
-      "entity_type": "UI Element",
-      "description": "The user interface where the shopping cart is displayed.",
-      "id": "PAGE"
-    },
-    {
-      "type": "entity",
-      "name": "Cart",
-      "entity_type": "System",
-      "description": "The shopping cart holding selected items. | A collection of items selected by a customer for purchase.",
-      "id": "CART"
+      "name": "Error Message",
+      "entity_type": "Rule",
+      "description": "A message displayed to the user when an action cannot be completed. | A message indicating that the password field cannot be empty. | Displayed when an address is unrecognized or validation fails",
+      "id": "ERROR MESSAGE"
     },
     {
       "type": "entity",
       "name": "Confirmation Prompt",
-      "entity_type": "UI Element",
-      "description": "A dialog asking the user to confirm an action.",
+      "entity_type": "Rule",
+      "description": "A user interface element requiring explicit user confirmation.",
       "id": "CONFIRMATION PROMPT"
     },
     {
       "type": "entity",
       "name": "Shipping Badge",
-      "entity_type": "UI Element",
+      "entity_type": "Component",
       "description": "A visual indicator related to shipping status.",
       "id": "SHIPPING BADGE"
     },
     {
+      "type": "document",
+      "title": "store_credit_rules.txt",
+      "source_type": "file",
+      "hash": "8e457e4f4d31e7504ddd476834cbf84c",
+      "timestamp": "2026-06-06 18:11:33",
+      "id": "store_credit_rules.txt"
+    },
+    {
+      "type": "chunk",
+      "doc_id": "store_credit_rules.txt",
+      "chunk_index": 0,
+      "text": "Store Credit Usage Policies\n\n1. Balance Check:\nStore credit must be loaded dynamically from the user's wallet table.\n\n2. Combination and Exclusions:\n- Store credit CAN be combined with Credit Cards or Debit Cards to pay order balance.\n- Store credit CANNOT be combined with any coupon codes or promotional discounts.\n\n3. Calculation rules:\n- If Order Total <= Store Credit: Order Balance = $0, Store Credit Balance = Store Credit - Order Total.\n- If Order Total > Store Credit: Order Balance = Order Total - Store Credit, Store Credit Balance = $0.",
+      "id": "store_credit_rules.txt_chunk_0"
+    },
+    {
       "type": "entity",
-      "name": "Free Shipping Threshold",
+      "name": "User Wallet Table",
+      "entity_type": "Data Store",
+      "description": "A database table storing user-specific financial information, including store credit.",
+      "id": "USER WALLET TABLE"
+    },
+    {
+      "type": "entity",
+      "name": "Debit Card",
+      "entity_type": "Financial Instrument",
+      "description": "A payment method allowing users to make purchases directly from their bank account.",
+      "id": "DEBIT CARD"
+    },
+    {
+      "type": "entity",
+      "name": "Coupon Codes",
+      "entity_type": "Discount Mechanism",
+      "description": "Alphanumeric codes providing discounts on orders.",
+      "id": "COUPON CODES"
+    },
+    {
+      "type": "entity",
+      "name": "Promotional Discounts",
+      "entity_type": "Discount Mechanism",
+      "description": "General discounts applied to orders, often automatically or through specific campaigns.",
+      "id": "PROMOTIONAL DISCOUNTS"
+    },
+    {
+      "type": "entity",
+      "name": "Order Total",
+      "entity_type": "Financial Metric",
+      "description": "The total cost of an order before any payments or discounts are applied. | The total monetary value of an order. | The total cost of a customer's order.",
+      "id": "ORDER TOTAL"
+    },
+    {
+      "type": "entity",
+      "name": "Order Balance",
+      "entity_type": "Financial Metric",
+      "description": "The remaining amount due for an order after payments and discounts.",
+      "id": "ORDER BALANCE"
+    },
+    {
+      "type": "document",
+      "title": "user_auth_workflow.docx",
+      "source_type": "file",
+      "hash": "8ae346ab9a1143c6dfd3f7ddae9bd6b4",
+      "timestamp": "2026-06-06 17:59:44",
+      "id": "user_auth_workflow.docx"
+    },
+    {
+      "type": "chunk",
+      "doc_id": "user_auth_workflow.docx",
+      "chunk_index": 0,
+      "text": "User Authentication Process and Workflow Specs\n1. Overview\nThis document describes the specifications and rules for the user authentication system. All login flows and manual QA validations must follow these parameters.\n2. Password Validation Rules\nThe signup validation rules are detailed in the table below:\n3. Security Requirements\nImportant: If a user enters an incorrect password more than 5 times consecutively, their account must be locked for 15 minutes. The user must receive an email notification.\nField Name | Rule Details | Expected UI Error Message",
+      "id": "user_auth_workflow.docx_chunk_0"
+    },
+    {
+      "type": "entity",
+      "name": "Authentication System",
+      "entity_type": "System",
+      "description": "The system responsible for managing user logins and security.",
+      "id": "AUTHENTICATION SYSTEM"
+    },
+    {
+      "type": "entity",
+      "name": "Login Flow",
+      "entity_type": "Process",
+      "description": "The sequence of steps a user takes to log into the system.",
+      "id": "LOGIN FLOW"
+    },
+    {
+      "type": "entity",
+      "name": "QA Validation",
+      "entity_type": "Process",
+      "description": "Manual quality assurance checks for the authentication system.",
+      "id": "QA VALIDATION"
+    },
+    {
+      "type": "entity",
+      "name": "Password Validation Rule",
       "entity_type": "Rule",
-      "description": "The monetary value required to qualify for free shipping.",
-      "id": "FREE SHIPPING THRESHOLD"
+      "description": "Criteria that passwords must meet during signup.",
+      "id": "PASSWORD VALIDATION RULE"
+    },
+    {
+      "type": "entity",
+      "name": "Security Requirement",
+      "entity_type": "Rule",
+      "description": "Mandatory security measures for the authentication system.",
+      "id": "SECURITY REQUIREMENT"
+    },
+    {
+      "type": "entity",
+      "name": "Account Lock",
+      "entity_type": "Action",
+      "description": "A security measure to temporarily prevent a user from accessing their account.",
+      "id": "ACCOUNT LOCK"
+    },
+    {
+      "type": "entity",
+      "name": "UI Error Message",
+      "entity_type": "Component",
+      "description": "Messages displayed to the user on the user interface. | Message displayed to the user when a validation rule is violated.",
+      "id": "UI ERROR MESSAGE"
+    },
+    {
+      "type": "chunk",
+      "doc_id": "user_auth_workflow.docx",
+      "chunk_index": 1,
+      "text": "Field Name | Rule Details | Expected UI Error Message\nEmail | Must be unique and match standard email syntax. | Please enter a valid email address.\nPassword Length | Minimum 8 characters, maximum 128 characters. | Password must be at least 8 characters long.\nPassword Complexity | Must contain at least 1 uppercase, 1 lowercase, 1 number, and 1 special character. | Password does not meet complexity requirements.",
+      "id": "user_auth_workflow.docx_chunk_1"
+    },
+    {
+      "type": "entity",
+      "name": "Email",
+      "entity_type": "Field",
+      "description": "User's email address field.",
+      "id": "EMAIL"
+    },
+    {
+      "type": "entity",
+      "name": "Password Length",
+      "entity_type": "Rule",
+      "description": "Rule defining the minimum and maximum length for a password.",
+      "id": "PASSWORD LENGTH"
+    },
+    {
+      "type": "entity",
+      "name": "Password Complexity",
+      "entity_type": "Rule",
+      "description": "Rule defining the required character types for a password.",
+      "id": "PASSWORD COMPLEXITY"
+    },
+    {
+      "type": "entity",
+      "name": "Solomon Portal Login Page",
+      "entity_type": "System",
+      "description": "The interface where users enter credentials to access the Solomon Portal. | The interface where users enter their credentials.",
+      "id": "SOLOMON PORTAL LOGIN PAGE"
+    },
+    {
+      "type": "entity",
+      "name": "Valid Credentials",
+      "entity_type": "Rule",
+      "description": "Correct and authorized email and password combination.",
+      "id": "VALID CREDENTIALS"
+    },
+    {
+      "type": "entity",
+      "name": "Username Field",
+      "entity_type": "Component",
+      "description": "Input field for the user's email.",
+      "id": "USERNAME FIELD"
+    },
+    {
+      "type": "entity",
+      "name": "Password Field",
+      "entity_type": "Component",
+      "description": "Input field for the user's password.",
+      "id": "PASSWORD FIELD"
+    },
+    {
+      "type": "entity",
+      "name": "Login to Portal Button",
+      "entity_type": "Component",
+      "description": "Interactive element to initiate the login process.",
+      "id": "LOGIN TO PORTAL BUTTON"
+    },
+    {
+      "type": "entity",
+      "name": "Dashboard Page",
+      "entity_type": "System",
+      "description": "The main landing page after successful login.",
+      "id": "DASHBOARD PAGE"
     },
     {
       "type": "document",
       "title": "Jira Issue KAN-17: Initiate Return & Refund Flow",
       "source_type": "jira",
       "hash": "b12882190dd8b4293bb878145ff750dc",
+      "status": "To Do",
+      "assignee": "Unassigned",
+      "timestamp": "2026-06-06T23:41:20.927+0530",
       "id": "KAN-17"
     },
     {
@@ -973,7 +1194,7 @@
       "type": "entity",
       "name": "Warehouse",
       "entity_type": "System",
-      "description": "The facility where returned items are received.",
+      "description": "The facility where returned items are received and processed.",
       "id": "WAREHOUSE"
     },
     {
@@ -981,6 +1202,9 @@
       "title": "Jira Issue KAN-16: Submit Customer Review & Rating",
       "source_type": "jira",
       "hash": "718a8741ed7004640ef61f10fdd65839",
+      "status": "To Do",
+      "assignee": "Unassigned",
+      "timestamp": "2026-06-06T23:41:19.944+0530",
       "id": "KAN-16"
     },
     {
@@ -993,22 +1217,22 @@
     {
       "type": "entity",
       "name": "Text Comment",
-      "entity_type": "Component",
-      "description": "Optional textual feedback provided by a customer as part of a review, with a maximum length of 1000 characters.",
+      "entity_type": "Attribute",
+      "description": "Optional textual feedback provided as part of a review, with a maximum length of 1000 characters.",
       "id": "TEXT COMMENT"
     },
     {
       "type": "entity",
       "name": "Photo",
-      "entity_type": "Component",
-      "description": "An image of the product that can be uploaded as part of a review.",
+      "entity_type": "Entity",
+      "description": "An image of the product that can be uploaded with a review.",
       "id": "PHOTO"
     },
     {
       "type": "entity",
       "name": "Verified Purchaser",
       "entity_type": "Rule",
-      "description": "A customer who has purchased an item and is permitted to submit a review.",
+      "description": "A status indicating that a customer has purchased a specific item, allowing them to submit a review for it.",
       "id": "VERIFIED PURCHASER"
     },
     {
@@ -1016,6 +1240,9 @@
       "title": "Jira Issue KAN-15: Product Catalog Search & Filters",
       "source_type": "jira",
       "hash": "73ca559d6a3dd473c3fa75a1405be990",
+      "status": "To Do",
+      "assignee": "Unassigned",
+      "timestamp": "2026-06-06T23:41:18.967+0530",
       "id": "KAN-15"
     },
     {
@@ -1050,7 +1277,7 @@
       "type": "entity",
       "name": "Sorting Option",
       "entity_type": "Component",
-      "description": "Options to order search results (Relevance, Price, Avg. Customer Review).",
+      "description": "Options to order search results, including Relevance, Price (Low to High), and Avg. Customer Review.",
       "id": "SORTING OPTION"
     },
     {
@@ -1058,6 +1285,9 @@
       "title": "Jira Issue KAN-14: Order Tracking & Status Page",
       "source_type": "jira",
       "hash": "f19ca6fc2879039331ef2a93fce09246",
+      "status": "To Do",
+      "assignee": "Unassigned",
+      "timestamp": "2026-06-06T23:41:17.976+0530",
       "id": "KAN-14"
     },
     {
@@ -1085,21 +1315,31 @@
       "type": "entity",
       "name": "Active Shipments",
       "entity_type": "Data",
-      "description": "Orders that are currently in transit or not yet delivered.",
+      "description": "Orders that are currently in transit.",
       "id": "ACTIVE SHIPMENTS"
     },
     {
       "type": "entity",
       "name": "Status States",
       "entity_type": "Rule",
-      "description": "Defined progression of an order's delivery status.",
+      "description": "Defined progression of an order's status (Ordered, Processing, Shipped, Out for Delivery, Delivered).",
       "id": "STATUS STATES"
+    },
+    {
+      "type": "entity",
+      "name": "Carrier Tracking Link",
+      "entity_type": "Data",
+      "description": "External link provided by shipping carriers (FedEx, UPS, DHL) to track a package.",
+      "id": "CARRIER TRACKING LINK"
     },
     {
       "type": "document",
       "title": "Jira Issue KAN-13: Save Credit Card for Future Purchases",
       "source_type": "jira",
       "hash": "90cf0cab0da30a1a175dc31bb9c75b08",
+      "status": "To Do",
+      "assignee": "Unassigned",
+      "timestamp": "2026-06-06T23:41:16.900+0530",
       "id": "KAN-13"
     },
     {
@@ -1125,16 +1365,9 @@
     },
     {
       "type": "entity",
-      "name": "Checkout",
-      "entity_type": "System",
-      "description": "The process where a customer finalizes a purchase. | The process where a customer finalizes their purchase.",
-      "id": "CHECKOUT"
-    },
-    {
-      "type": "entity",
       "name": "Checkbox",
       "entity_type": "UI Component",
-      "description": "An interactive element allowing the customer to opt-in to saving card details.",
+      "description": "An interactive element allowing the customer to opt-in for saving card details.",
       "id": "CHECKBOX"
     },
     {
@@ -1170,6 +1403,9 @@
       "title": "Jira Issue KAN-12: Guest User Checkout Flow",
       "source_type": "jira",
       "hash": "42d05a6562f956cc7ebb9f049c8f9deb",
+      "status": "To Do",
+      "assignee": "Unassigned",
+      "timestamp": "2026-06-06T23:41:15.875+0530",
       "id": "KAN-12"
     },
     {
@@ -1218,14 +1454,14 @@
       "type": "entity",
       "name": "Shipping Details",
       "entity_type": "Data",
-      "description": "Delivery information provided by a shopper.",
+      "description": "Information required for shipping an order.",
       "id": "SHIPPING DETAILS"
     },
     {
       "type": "entity",
       "name": "Order Confirmation Page",
       "entity_type": "Component",
-      "description": "The page displayed after an order has been placed. | A web page displayed after successful payment.",
+      "description": "The page displayed after an order has been successfully placed.",
       "id": "ORDER CONFIRMATION PAGE"
     },
     {
@@ -1247,6 +1483,9 @@
       "title": "Jira Issue KAN-11: Select Delivery Method & Calculate Shipping Costs",
       "source_type": "jira",
       "hash": "ec9d3125914e8673e289e96d4186791f",
+      "status": "To Do",
+      "assignee": "Unassigned",
+      "timestamp": "2026-06-06T23:41:14.857+0530",
       "id": "KAN-11"
     },
     {
@@ -1285,17 +1524,13 @@
       "id": "TOTAL WEIGHT"
     },
     {
-      "type": "entity",
-      "name": "Total Order Value",
-      "entity_type": "Data",
-      "description": "The monetary sum of all items in an order.",
-      "id": "TOTAL ORDER VALUE"
-    },
-    {
       "type": "document",
       "title": "Jira Issue KAN-10: Shipping Address Validation at Checkout",
       "source_type": "jira",
       "hash": "5bec6d84d0e71d402c67c60345966d36",
+      "status": "To Do",
+      "assignee": "Unassigned",
+      "timestamp": "2026-06-06T23:41:13.894+0530",
       "id": "KAN-10"
     },
     {
@@ -1307,13 +1542,6 @@
     },
     {
       "type": "entity",
-      "name": "Shipping Address",
-      "entity_type": "Data",
-      "description": "Information provided by the customer for shipping",
-      "id": "SHIPPING ADDRESS"
-    },
-    {
-      "type": "entity",
       "name": "Address Form",
       "entity_type": "Component",
       "description": "User interface for inputting shipping address details",
@@ -1322,43 +1550,25 @@
     {
       "type": "entity",
       "name": "Street",
-      "entity_type": "Data Field",
-      "description": "Component of the shipping address",
+      "entity_type": "Data",
+      "description": "Component of a shipping address",
       "id": "STREET"
     },
     {
       "type": "entity",
-      "name": "City",
-      "entity_type": "Data Field",
-      "description": "Component of the shipping address",
-      "id": "CITY"
-    },
-    {
-      "type": "entity",
       "name": "State",
-      "entity_type": "Data Field",
-      "description": "Component of the shipping address",
+      "entity_type": "Data",
+      "description": "Component of a shipping address",
       "id": "STATE"
-    },
-    {
-      "type": "entity",
-      "name": "Country",
-      "entity_type": "Data Field",
-      "description": "Component of the shipping address, selected from a dropdown",
-      "id": "COUNTRY"
-    },
-    {
-      "type": "entity",
-      "name": "ZIP Code",
-      "entity_type": "Data Field",
-      "description": "Component of the shipping address, subject to numerical and format validation",
-      "id": "ZIP CODE"
     },
     {
       "type": "document",
       "title": "Jira Issue KAN-9: Apply Wallet Store Credit",
       "source_type": "jira",
       "hash": "8b66111ba33d37dcbfb01691c086e16b",
+      "status": "To Do",
+      "assignee": "Unassigned",
+      "timestamp": "2026-06-06T23:41:12.832+0530",
       "id": "KAN-9"
     },
     {
@@ -1369,17 +1579,13 @@
       "id": "KAN-9_chunk_0"
     },
     {
-      "type": "entity",
-      "name": "Promotional Coupon Code",
-      "entity_type": "Payment Method",
-      "description": "A discount code that cannot be combined with store credit.",
-      "id": "PROMOTIONAL COUPON CODE"
-    },
-    {
       "type": "document",
       "title": "Jira Issue KAN-8: Shopping Cart Item Management",
       "source_type": "jira",
       "hash": "280996111cfe59f1cca671795dad8315",
+      "status": "To Do",
+      "assignee": "Unassigned",
+      "timestamp": "2026-06-06T23:41:11.418+0530",
       "id": "KAN-8"
     },
     {
@@ -1398,44 +1604,44 @@
     },
     {
       "type": "entity",
-      "name": "Shopping Cart",
-      "entity_type": "Component",
-      "description": "A system component that holds items selected by the shopper for purchase.",
-      "id": "SHOPPING CART"
+      "name": "Cart Item",
+      "entity_type": "Entity",
+      "description": "A specific product added to the shopping cart, with an associated quantity.",
+      "id": "CART ITEM"
     },
     {
       "type": "entity",
       "name": "Search Page",
       "entity_type": "System",
-      "description": "A page where shoppers can find products.",
+      "description": "A user interface where shoppers can find products.",
       "id": "SEARCH PAGE"
     },
     {
       "type": "entity",
       "name": "Product Detail Page",
       "entity_type": "System",
-      "description": "A page displaying detailed information about a specific product.",
+      "description": "A user interface displaying detailed information about a specific product.",
       "id": "PRODUCT DETAIL PAGE"
     },
     {
       "type": "entity",
       "name": "Cart Icon",
       "entity_type": "Component",
-      "description": "A visual indicator showing the number of items in the shopping cart.",
+      "description": "A visual indicator of the number of items in the shopping cart.",
       "id": "CART ICON"
     },
     {
       "type": "entity",
-      "name": "Item Quantity",
-      "entity_type": "Attribute",
-      "description": "The number of units for a specific product within the cart.",
-      "id": "ITEM QUANTITY"
+      "name": "In-cart Controls",
+      "entity_type": "Component",
+      "description": "User interface elements within the cart for managing item quantities.",
+      "id": "IN-CART CONTROLS"
     },
     {
       "type": "entity",
       "name": "Product Inventory",
       "entity_type": "System",
-      "description": "The system managing the stock levels of products.",
+      "description": "The system that tracks the available stock of products.",
       "id": "PRODUCT INVENTORY"
     },
     {
@@ -1450,6 +1656,9 @@
       "title": "Jira Issue KAN-7: Order Success Confirmation & Email Receipt",
       "source_type": "jira",
       "hash": "d3b0e2a911716d75ee850df9a6a14ae9",
+      "status": "To Do",
+      "assignee": "Unassigned",
+      "timestamp": "2026-06-06T23:39:26.598+0530",
       "id": "KAN-7"
     },
     {
@@ -1460,66 +1669,13 @@
       "id": "KAN-7_chunk_0"
     },
     {
-      "type": "entity",
-      "name": "Email Invoice",
-      "entity_type": "Component",
-      "description": "An email sent to the customer after successful payment.",
-      "id": "EMAIL INVOICE"
-    },
-    {
-      "type": "entity",
-      "name": "Payment",
-      "entity_type": "Action",
-      "description": "The process of a customer paying for an order.",
-      "id": "PAYMENT"
-    },
-    {
-      "type": "entity",
-      "name": "Order ID",
-      "entity_type": "Data",
-      "description": "A unique identifier for a customer's order.",
-      "id": "ORDER ID"
-    },
-    {
-      "type": "entity",
-      "name": "Purchased Items",
-      "entity_type": "Data",
-      "description": "Details of the items bought by the customer.",
-      "id": "PURCHASED ITEMS"
-    },
-    {
-      "type": "entity",
-      "name": "Tax",
-      "entity_type": "Data",
-      "description": "The tax amount applied to the order.",
-      "id": "TAX"
-    },
-    {
-      "type": "entity",
-      "name": "Discounts",
-      "entity_type": "Data",
-      "description": "Any discounts applied to the order.",
-      "id": "DISCOUNTS"
-    },
-    {
-      "type": "entity",
-      "name": "Total",
-      "entity_type": "Data",
-      "description": "The total cost of the order.",
-      "id": "TOTAL"
-    },
-    {
-      "type": "entity",
-      "name": "Shipping Status Link",
-      "entity_type": "Data",
-      "description": "A link to track the delivery status of the order.",
-      "id": "SHIPPING STATUS LINK"
-    },
-    {
       "type": "document",
       "title": "Jira Issue KAN-6: Select Payment Method & Pay via Credit Card",
       "source_type": "jira",
       "hash": "2205ffc16e9f0d0f14bdd6e14b069c48",
+      "status": "To Do",
+      "assignee": "Unassigned",
+      "timestamp": "2026-06-06T23:39:25.365+0530",
       "id": "KAN-6"
     },
     {
@@ -1530,38 +1686,13 @@
       "id": "KAN-6_chunk_0"
     },
     {
-      "type": "entity",
-      "name": "Checkout Cart",
-      "entity_type": "Data Structure",
-      "description": "A collection of items selected by the customer for purchase.",
-      "id": "CHECKOUT CART"
-    },
-    {
-      "type": "entity",
-      "name": "Credit Card Number",
-      "entity_type": "Data Field",
-      "description": "The primary identifier for a credit card.",
-      "id": "CREDIT CARD NUMBER"
-    },
-    {
-      "type": "entity",
-      "name": "Luhn Algorithm",
-      "entity_type": "Rule",
-      "description": "An algorithm used to validate credit card numbers.",
-      "id": "LUHN ALGORITHM"
-    },
-    {
-      "type": "entity",
-      "name": "Card Verification",
-      "entity_type": "Action",
-      "description": "The process of checking the validity of credit card details.",
-      "id": "CARD VERIFICATION"
-    },
-    {
       "type": "document",
       "title": "Jira Issue KAN-5: Apply Promo Code Discount",
       "source_type": "jira",
       "hash": "3740feebaf24d81e6cfa25f4c014c5fd",
+      "status": "To Do",
+      "assignee": "Unassigned",
+      "timestamp": "2026-06-06T23:39:24.449+0530",
       "id": "KAN-5"
     },
     {
@@ -1572,94 +1703,13 @@
       "id": "KAN-5_chunk_0"
     },
     {
-      "type": "entity",
-      "name": "Discount Coupon",
-      "entity_type": "Data",
-      "description": "A code that provides a reduced amount for an order.",
-      "id": "DISCOUNT COUPON"
-    },
-    {
-      "type": "entity",
-      "name": "Coupon Code Input Box",
-      "entity_type": "UI Component",
-      "description": "An interface element on the checkout page for entering coupon codes.",
-      "id": "COUPON CODE INPUT BOX"
-    },
-    {
-      "type": "entity",
-      "name": "Coupon Code Validation",
-      "entity_type": "Rule",
-      "description": "Process to check the validity and status of a coupon code.",
-      "id": "COUPON CODE VALIDATION"
-    },
-    {
-      "type": "entity",
-      "name": "Total Cart Value",
-      "entity_type": "Data",
-      "description": "The monetary sum of all items in the customer's cart.",
-      "id": "TOTAL CART VALUE"
-    },
-    {
-      "type": "entity",
-      "name": "Discount Line Item",
-      "entity_type": "UI Component",
-      "description": "A separate entry showing the applied discount on the order summary.",
-      "id": "DISCOUNT LINE ITEM"
-    },
-    {
-      "type": "document",
-      "title": "Jira Issue KAN-4: User Login & Validation at Checkout",
-      "source_type": "jira",
-      "hash": "cf1913babdddc3d1959798c906be7dcc",
-      "id": "KAN-4"
-    },
-    {
-      "type": "chunk",
-      "doc_id": "KAN-4",
-      "chunk_index": 0,
-      "text": "Jira Ticket Key: KAN-4\nSummary: User Login & Validation at Checkout\nStatus: To Do\nParent Epic/Task: None\n\nDescription:\nAs a registered customer, I want to securely log in to the e-commerce app so that my cart and profile are loaded.\n\nAcceptance Criteria:\n1. Valid email and password matches allow access.\n2. Invalid password shows 'Invalid email or password' error.\n3. Account is locked for 15 minutes after 5 consecutive incorrect password attempts.\n4. User must be redirected back to the Checkout page upon successful login.\n\nComments:\n- Solomon J (2026-06-06T23:39): QA Discussion: Should we support login with phone number as well? PM: No, phone login is deferred to Phase 2. Email only.",
-      "id": "KAN-4_chunk_0"
-    },
-    {
-      "type": "entity",
-      "name": "Registered Customer",
-      "entity_type": "Actor",
-      "description": "A user who has an existing account with the e-commerce app.",
-      "id": "REGISTERED CUSTOMER"
-    },
-    {
-      "type": "entity",
-      "name": "E-commerce App",
-      "entity_type": "System",
-      "description": "The application where customers can log in and manage their cart and profile.",
-      "id": "E-COMMERCE APP"
-    },
-    {
-      "type": "entity",
-      "name": "Login",
-      "entity_type": "Action",
-      "description": "The process of a customer gaining access to their account.",
-      "id": "LOGIN"
-    },
-    {
-      "type": "entity",
-      "name": "Profile",
-      "entity_type": "Data",
-      "description": "Personal information and settings associated with a customer's account.",
-      "id": "PROFILE"
-    },
-    {
-      "type": "entity",
-      "name": "Account Lockout",
-      "entity_type": "Rule",
-      "description": "A security measure that temporarily prevents access to an account after multiple failed login attempts.",
-      "id": "ACCOUNT LOCKOUT"
-    },
-    {
       "type": "document",
       "title": "Jira Issue KAN-3: Subtask 2.1",
       "source_type": "jira",
       "hash": "97556f12d862c1465a0691694f3e0f53",
+      "status": "To Do",
+      "assignee": "Unassigned",
+      "timestamp": "2026-06-06T23:35:19.459+0530",
       "id": "KAN-3"
     },
     {
@@ -1670,59 +1720,13 @@
       "id": "KAN-3_chunk_0"
     },
     {
-      "type": "entity",
-      "name": "Jira Ticket",
-      "entity_type": "System",
-      "description": "A record within the Jira system representing a work item. | A record within the Jira system representing a unit of work.",
-      "id": "JIRA TICKET"
-    },
-    {
-      "type": "entity",
-      "name": "Jira Ticket Key",
-      "entity_type": "Rule",
-      "description": "A unique identifier for a Jira Ticket.",
-      "id": "JIRA TICKET KEY"
-    },
-    {
-      "type": "entity",
-      "name": "Summary",
-      "entity_type": "Rule",
-      "description": "A brief description or title of the Jira Ticket.",
-      "id": "SUMMARY"
-    },
-    {
-      "type": "entity",
-      "name": "Status",
-      "entity_type": "Rule",
-      "description": "The current state of the Jira Ticket in its workflow.",
-      "id": "STATUS"
-    },
-    {
-      "type": "entity",
-      "name": "Parent Epic/Task",
-      "entity_type": "Rule",
-      "description": "The higher-level work item to which a Jira Ticket belongs. | A reference to a higher-level Jira Ticket that this ticket belongs to.",
-      "id": "PARENT EPIC/TASK"
-    },
-    {
-      "type": "entity",
-      "name": "Subtask",
-      "entity_type": "Entity",
-      "description": "A type of Jira Ticket that is part of a larger task or epic.",
-      "id": "SUBTASK"
-    },
-    {
-      "type": "entity",
-      "name": "Epic/Task",
-      "entity_type": "Entity",
-      "description": "A higher-level work item that can contain subtasks.",
-      "id": "EPIC/TASK"
-    },
-    {
       "type": "document",
       "title": "Jira Issue KAN-2: Task 2",
       "source_type": "jira",
       "hash": "508e11c2784342275f75fadaa2f00b37",
+      "status": "In Progress",
+      "assignee": "Unassigned",
+      "timestamp": "2026-06-06T23:35:18.706+0530",
       "id": "KAN-2"
     },
     {
@@ -1733,24 +1737,13 @@
       "id": "KAN-2_chunk_0"
     },
     {
-      "type": "entity",
-      "name": "Key",
-      "entity_type": "Attribute",
-      "description": "A unique identifier for a Jira Ticket.",
-      "id": "KEY"
-    },
-    {
-      "type": "entity",
-      "name": "Description",
-      "entity_type": "Attribute",
-      "description": "Detailed information about the Jira Ticket.",
-      "id": "DESCRIPTION"
-    },
-    {
       "type": "document",
       "title": "Jira Issue KAN-1: Task 1",
       "source_type": "jira",
       "hash": "850275ff2b1063bfa388e517d040a096",
+      "status": "To Do",
+      "assignee": "Unassigned",
+      "timestamp": "2026-06-06T23:35:18.512+0530",
       "id": "KAN-1"
     },
     {
@@ -1759,92 +1752,90 @@
       "chunk_index": 0,
       "text": "Jira Ticket Key: KAN-1\nSummary: Task 1\nStatus: To Do\nParent Epic/Task: None\n\nDescription:",
       "id": "KAN-1_chunk_0"
+    },
+    {
+      "type": "document",
+      "title": "Jira Issue KAN-4: User Login & Validation at Checkout",
+      "source_type": "jira",
+      "hash": "54bd99895a01fcb93ff3fc5cd4fb2d6c",
+      "status": "To Do",
+      "assignee": "Unassigned",
+      "timestamp": "2026-06-07T15:10:04.401+0530",
+      "id": "KAN-4"
+    },
+    {
+      "type": "chunk",
+      "doc_id": "KAN-4",
+      "chunk_index": 0,
+      "text": "Jira Ticket Key: KAN-4\nSummary: User Login & Validation at Checkout\nStatus: To Do\nParent Epic/Task: None\n\nDescription:\nAs a registered customer, \nI want to securely log in to the e-commerce app so that my cart and profile are loaded.  \nAcceptance Criteria: \n1. Valid email and password matches allow access. \n2. Invalid password shows 'Invalid EMAIL AND PASSWORD' error message clearly. \n3. Account is locked for 15 minutes after 5 consecutive incorrect password attempts. \n4. User must be redirected back to the Checkout page upon successful login.\n\nComments:\n- Solomon J (2026-06-06T23:39): QA Discussion: Should we support login with phone number as well? PM: No, phone login is deferred to Phase 2. Email only.",
+      "id": "KAN-4_chunk_0"
     }
   ],
   "edges": [
     {
       "relation": "contains",
-      "source": "user_auth_workflow.docx",
-      "target": "user_auth_workflow.docx_chunk_0"
+      "source": "confluence_262145",
+      "target": "confluence_262145_chunk_0"
     },
     {
       "relation": "contains",
-      "source": "user_auth_workflow.docx",
-      "target": "user_auth_workflow.docx_chunk_1"
+      "source": "confluence_262145",
+      "target": "confluence_262145_chunk_1"
+    },
+    {
+      "relation": "next",
+      "source": "confluence_262145_chunk_0",
+      "target": "confluence_262145_chunk_1"
     },
     {
       "relation": "references",
-      "source": "user_auth_workflow.docx_chunk_0",
+      "source": "confluence_262145_chunk_1",
+      "target": "PASSWORD"
+    },
+    {
+      "relation": "references",
+      "source": "confluence_262145_chunk_1",
       "target": "USER"
     },
     {
       "relation": "references",
-      "source": "user_auth_workflow.docx_chunk_0",
-      "target": "AUTHENTICATION SYSTEM"
+      "source": "confluence_262145_chunk_1",
+      "target": "ACCOUNT"
     },
     {
       "relation": "references",
-      "source": "user_auth_workflow.docx_chunk_0",
-      "target": "LOGIN FLOW"
-    },
-    {
-      "relation": "references",
-      "source": "user_auth_workflow.docx_chunk_0",
-      "target": "QA VALIDATION"
-    },
-    {
-      "relation": "references",
-      "source": "user_auth_workflow.docx_chunk_0",
-      "target": "PASSWORD VALIDATION RULE"
-    },
-    {
-      "relation": "references",
-      "source": "user_auth_workflow.docx_chunk_0",
-      "target": "SECURITY REQUIREMENT"
-    },
-    {
-      "relation": "references",
-      "source": "user_auth_workflow.docx_chunk_0",
-      "target": "ACCOUNT LOCK"
-    },
-    {
-      "relation": "references",
-      "source": "user_auth_workflow.docx_chunk_0",
+      "source": "confluence_262145_chunk_1",
       "target": "EMAIL NOTIFICATION"
     },
     {
-      "relation": "references",
-      "source": "user_auth_workflow.docx_chunk_0",
-      "target": "UI ERROR MESSAGE"
+      "relation": "has complexity requirements",
+      "source_chunk": "confluence_262145_chunk_1",
+      "source": "PASSWORD",
+      "target": "PASSWORD"
     },
     {
-      "relation": "next",
-      "source": "user_auth_workflow.docx_chunk_0",
-      "target": "user_auth_workflow.docx_chunk_1"
-    },
-    {
-      "relation": "interacts with",
-      "source_chunk": "user_auth_workflow.docx_chunk_0",
+      "relation": "enters incorrect",
+      "source_chunk": "confluence_262145_chunk_1",
       "source": "USER",
-      "target": "AUTHENTICATION SYSTEM"
+      "target": "PASSWORD"
     },
     {
-      "relation": "must follow during signup",
-      "source_chunk": "user_auth_workflow.docx_chunk_0",
+      "relation": "has",
+      "source_chunk": "confluence_262145_chunk_1",
       "source": "USER",
-      "target": "PASSWORD VALIDATION RULE"
-    },
-    {
-      "relation": "can trigger",
-      "source_chunk": "user_auth_workflow.docx_chunk_0",
-      "source": "USER",
-      "target": "ACCOUNT LOCK"
+      "target": "ACCOUNT"
     },
     {
       "relation": "receives",
-      "source_chunk": "user_auth_workflow.docx_chunk_0",
+      "source_chunk": "confluence_262145_chunk_1",
       "source": "USER",
       "target": "EMAIL NOTIFICATION"
+    },
+    {
+      "relation": "possesses",
+      "source_chunk": "confluence_98307_chunk_1",
+      "source": "USER",
+      "target": "STORE CREDIT BALANCE"
     },
     {
       "relation": "has option to use",
@@ -1853,76 +1844,76 @@
       "target": "GUEST CHECKOUT"
     },
     {
-      "relation": "enters data into",
-      "source_chunk": "shipping_address_page.aom_chunk_0",
+      "relation": "initiates",
+      "source_chunk": "guest_checkout_rules.txt_chunk_0",
       "source": "USER",
-      "target": "FULL NAME TEXTBOX"
+      "target": "GUEST CONVERSION"
     },
     {
-      "relation": "enters data into",
-      "source_chunk": "shipping_address_page.aom_chunk_0",
-      "source": "USER",
-      "target": "STREET ADDRESS TEXTBOX"
-    },
-    {
-      "relation": "enters data into",
-      "source_chunk": "shipping_address_page.aom_chunk_0",
-      "source": "USER",
-      "target": "CITY TEXTBOX"
-    },
-    {
-      "relation": "selects option in",
-      "source_chunk": "shipping_address_page.aom_chunk_0",
-      "source": "USER",
-      "target": "COUNTRY COMBOBOX"
-    },
-    {
-      "relation": "enters data into",
-      "source_chunk": "shipping_address_page.aom_chunk_0",
-      "source": "USER",
-      "target": "STATE/PROVINCE TEXTBOX"
-    },
-    {
-      "relation": "enters data into",
-      "source_chunk": "shipping_address_page.aom_chunk_0",
-      "source": "USER",
-      "target": "ZIP/POSTAL CODE TEXTBOX"
-    },
-    {
-      "relation": "clicks",
-      "source_chunk": "shipping_address_page.aom_chunk_0",
-      "source": "USER",
-      "target": "SUBMIT ADDRESS BUTTON"
-    },
-    {
-      "relation": "requests",
-      "source_chunk": "shopping_cart_rules.md_chunk_0",
-      "source": "USER",
-      "target": "QUANTITY"
-    },
-    {
-      "relation": "adds",
-      "source_chunk": "shopping_cart_rules.md_chunk_0",
-      "source": "USER",
-      "target": "PRODUCT"
-    },
-    {
-      "relation": "removes",
+      "relation": "requests quantity of",
       "source_chunk": "shopping_cart_rules.md_chunk_0",
       "source": "USER",
       "target": "ITEM"
+    },
+    {
+      "relation": "removes item from",
+      "source_chunk": "shopping_cart_rules.md_chunk_0",
+      "source": "USER",
+      "target": "SHOPPING CART"
+    },
+    {
+      "relation": "interacts with",
+      "source_chunk": "user_auth_workflow.docx_chunk_0",
+      "source": "USER",
+      "target": "AUTHENTICATION SYSTEM"
+    },
+    {
+      "relation": "can trigger",
+      "source_chunk": "user_auth_workflow.docx_chunk_0",
+      "source": "USER",
+      "target": "ACCOUNT LOCK"
+    },
+    {
+      "relation": "remains on",
+      "source_chunk": "approved_test_cases/login_style_guide.xlsx_chunk_2",
+      "source": "USER",
+      "target": "SOLOMON PORTAL LOGIN PAGE"
+    },
+    {
+      "relation": "enters valid email in",
+      "source_chunk": "approved_test_cases/login_style_guide.xlsx_chunk_2",
+      "source": "USER",
+      "target": "USERNAME FIELD"
+    },
+    {
+      "relation": "leaves blank",
+      "source_chunk": "approved_test_cases/login_style_guide.xlsx_chunk_2",
+      "source": "USER",
+      "target": "PASSWORD FIELD"
+    },
+    {
+      "relation": "clicks on",
+      "source_chunk": "approved_test_cases/login_style_guide.xlsx_chunk_2",
+      "source": "USER",
+      "target": "LOGIN TO PORTAL BUTTON"
+    },
+    {
+      "relation": "is redirected to",
+      "source_chunk": "approved_test_cases/login_style_guide.xlsx_chunk_1",
+      "source": "USER",
+      "target": "DASHBOARD PAGE"
+    },
+    {
+      "relation": "enters query into",
+      "source_chunk": "KAN-15_chunk_0",
+      "source": "USER",
+      "target": "SEARCH INPUT"
     },
     {
       "relation": "wants to search and filter",
       "source_chunk": "KAN-15_chunk_0",
       "source": "USER",
       "target": "PRODUCT CATALOG"
-    },
-    {
-      "relation": "uses",
-      "source_chunk": "KAN-15_chunk_0",
-      "source": "USER",
-      "target": "SEARCH INPUT"
     },
     {
       "relation": "applies",
@@ -1949,377 +1940,406 @@
       "target": "SORTING OPTION"
     },
     {
-      "relation": "enforces",
-      "source_chunk": "user_auth_workflow.docx_chunk_0",
-      "source": "AUTHENTICATION SYSTEM",
-      "target": "PASSWORD VALIDATION RULE"
+      "relation": "must be locked",
+      "source_chunk": "confluence_262145_chunk_1",
+      "source": "ACCOUNT",
+      "target": "ACCOUNT"
     },
     {
-      "relation": "adheres to",
-      "source_chunk": "user_auth_workflow.docx_chunk_0",
-      "source": "AUTHENTICATION SYSTEM",
-      "target": "SECURITY REQUIREMENT"
-    },
-    {
-      "relation": "is part of",
-      "source_chunk": "user_auth_workflow.docx_chunk_0",
-      "source": "LOGIN FLOW",
-      "target": "AUTHENTICATION SYSTEM"
-    },
-    {
-      "relation": "validates",
-      "source_chunk": "user_auth_workflow.docx_chunk_0",
-      "source": "QA VALIDATION",
-      "target": "AUTHENTICATION SYSTEM"
-    },
-    {
-      "relation": "corresponds to",
-      "source_chunk": "user_auth_workflow.docx_chunk_0",
-      "source": "PASSWORD VALIDATION RULE",
-      "target": "UI ERROR MESSAGE"
-    },
-    {
-      "relation": "sends",
-      "source_chunk": "user_auth_workflow.docx_chunk_0",
-      "source": "ACCOUNT LOCK",
+      "relation": "triggers",
+      "source_chunk": "confluence_262145_chunk_1",
+      "source": "ACCOUNT",
       "target": "EMAIL NOTIFICATION"
     },
     {
-      "relation": "references",
-      "source": "user_auth_workflow.docx_chunk_1",
-      "target": "EMAIL"
-    },
-    {
-      "relation": "references",
-      "source": "user_auth_workflow.docx_chunk_1",
-      "target": "PASSWORD LENGTH"
-    },
-    {
-      "relation": "references",
-      "source": "user_auth_workflow.docx_chunk_1",
-      "target": "PASSWORD COMPLEXITY"
-    },
-    {
-      "relation": "references",
-      "source": "user_auth_workflow.docx_chunk_1",
-      "target": "UI ERROR MESSAGE"
-    },
-    {
-      "relation": "triggers",
-      "source_chunk": "user_auth_workflow.docx_chunk_1",
-      "source": "EMAIL",
-      "target": "UI ERROR MESSAGE"
-    },
-    {
-      "relation": "is validated during",
-      "source_chunk": "KAN-4_chunk_0",
-      "source": "EMAIL",
-      "target": "LOGIN"
-    },
-    {
-      "relation": "triggers",
-      "source_chunk": "user_auth_workflow.docx_chunk_1",
-      "source": "PASSWORD LENGTH",
-      "target": "UI ERROR MESSAGE"
-    },
-    {
-      "relation": "triggers",
-      "source_chunk": "user_auth_workflow.docx_chunk_1",
-      "source": "PASSWORD COMPLEXITY",
-      "target": "UI ERROR MESSAGE"
+      "relation": "contains",
+      "source": "confluence_65841",
+      "target": "confluence_65841_chunk_0"
     },
     {
       "relation": "contains",
-      "source": "pci_compliance_guidelines.md",
-      "target": "pci_compliance_guidelines.md_chunk_0"
+      "source": "confluence_65841",
+      "target": "confluence_65841_chunk_1"
     },
     {
       "relation": "references",
-      "source": "pci_compliance_guidelines.md_chunk_0",
-      "target": "APP"
+      "source": "confluence_65841_chunk_0",
+      "target": "CHECKOUT SYSTEM"
     },
     {
       "relation": "references",
-      "source": "pci_compliance_guidelines.md_chunk_0",
-      "target": "RAW CARD NUMBERS"
+      "source": "confluence_65841_chunk_0",
+      "target": "SHIPPING METHOD"
     },
     {
       "relation": "references",
-      "source": "pci_compliance_guidelines.md_chunk_0",
-      "target": "CVV"
+      "source": "confluence_65841_chunk_0",
+      "target": "COST CALCULATION"
     },
     {
       "relation": "references",
-      "source": "pci_compliance_guidelines.md_chunk_0",
-      "target": "PINS"
+      "source": "confluence_65841_chunk_0",
+      "target": "DELIVERY TIMEFRAME"
     },
     {
       "relation": "references",
-      "source": "pci_compliance_guidelines.md_chunk_0",
-      "target": "DATABASE"
+      "source": "confluence_65841_chunk_0",
+      "target": "FREE SHIPPING THRESHOLD"
     },
     {
       "relation": "references",
-      "source": "pci_compliance_guidelines.md_chunk_0",
-      "target": "CARD DATA"
+      "source": "confluence_65841_chunk_0",
+      "target": "PACKAGE WEIGHT"
     },
     {
       "relation": "references",
-      "source": "pci_compliance_guidelines.md_chunk_0",
-      "target": "STRIPE PAYMENT GATEWAY"
+      "source": "confluence_65841_chunk_0",
+      "target": "ADDRESS VALIDATION"
+    },
+    {
+      "relation": "next",
+      "source": "confluence_65841_chunk_0",
+      "target": "confluence_65841_chunk_1"
+    },
+    {
+      "relation": "supports",
+      "source_chunk": "confluence_65841_chunk_0",
+      "source": "CHECKOUT SYSTEM",
+      "target": "SHIPPING METHOD"
+    },
+    {
+      "relation": "includes",
+      "source_chunk": "confluence_65841_chunk_0",
+      "source": "CHECKOUT SYSTEM",
+      "target": "ADDRESS VALIDATION"
+    },
+    {
+      "relation": "defines",
+      "source_chunk": "confluence_65841_chunk_0",
+      "source": "SHIPPING METHOD",
+      "target": "COST CALCULATION"
+    },
+    {
+      "relation": "specifies",
+      "source_chunk": "confluence_65841_chunk_0",
+      "source": "SHIPPING METHOD",
+      "target": "DELIVERY TIMEFRAME"
+    },
+    {
+      "relation": "may have",
+      "source_chunk": "confluence_65841_chunk_0",
+      "source": "SHIPPING METHOD",
+      "target": "FREE SHIPPING THRESHOLD"
+    },
+    {
+      "relation": "based on",
+      "source_chunk": "confluence_65841_chunk_0",
+      "source": "COST CALCULATION",
+      "target": "PACKAGE WEIGHT"
     },
     {
       "relation": "references",
-      "source": "pci_compliance_guidelines.md_chunk_0",
-      "target": "TOKEN"
+      "source": "confluence_65841_chunk_1",
+      "target": "OVERNIGHT SHIPPING"
     },
     {
       "relation": "references",
-      "source": "pci_compliance_guidelines.md_chunk_0",
-      "target": "TRANSACTIONS"
+      "source": "confluence_65841_chunk_1",
+      "target": "SHIPPING ADDRESS"
     },
     {
       "relation": "references",
-      "source": "pci_compliance_guidelines.md_chunk_0",
-      "target": "RETURNING CARDS"
+      "source": "confluence_65841_chunk_1",
+      "target": "ZIP CODE"
     },
     {
       "relation": "references",
-      "source": "pci_compliance_guidelines.md_chunk_0",
-      "target": "CARD BRAND"
+      "source": "confluence_65841_chunk_1",
+      "target": "COUNTRY"
     },
     {
-      "relation": "references",
-      "source": "pci_compliance_guidelines.md_chunk_0",
-      "target": "LAST 4 DIGITS"
+      "relation": "includes",
+      "source_chunk": "confluence_65841_chunk_1",
+      "source": "SHIPPING ADDRESS",
+      "target": "ZIP CODE"
     },
     {
-      "relation": "references",
-      "source": "pci_compliance_guidelines.md_chunk_0",
-      "target": "EXPIRY DATE"
+      "relation": "includes",
+      "source_chunk": "confluence_65841_chunk_1",
+      "source": "SHIPPING ADDRESS",
+      "target": "COUNTRY"
     },
     {
-      "relation": "references",
-      "source": "pci_compliance_guidelines.md_chunk_0",
-      "target": "USERS"
+      "relation": "is entered into",
+      "source_chunk": "KAN-10_chunk_0",
+      "source": "SHIPPING ADDRESS",
+      "target": "ADDRESS FORM"
     },
     {
-      "relation": "must never store",
-      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
-      "source": "APP",
-      "target": "RAW CARD NUMBERS"
+      "relation": "triggers display of if unrecognized",
+      "source_chunk": "KAN-10_chunk_0",
+      "source": "SHIPPING ADDRESS",
+      "target": "ERROR MESSAGE"
     },
     {
-      "relation": "must never store",
-      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
-      "source": "APP",
-      "target": "CVV"
+      "relation": "must match formatting for",
+      "source_chunk": "KAN-10_chunk_0",
+      "source": "ZIP CODE",
+      "target": "COUNTRY"
     },
     {
-      "relation": "must never store",
-      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
-      "source": "APP",
-      "target": "PINS"
-    },
-    {
-      "relation": "displays",
-      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
-      "source": "APP",
-      "target": "RETURNING CARDS"
-    },
-    {
-      "relation": "must display",
-      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
-      "source": "APP",
-      "target": "EXPIRY DATE"
-    },
-    {
-      "relation": "not stored on",
-      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
-      "source": "RAW CARD NUMBERS",
-      "target": "DATABASE"
-    },
-    {
-      "relation": "not stored on",
-      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
-      "source": "CVV",
-      "target": "DATABASE"
-    },
-    {
-      "relation": "is checked during",
-      "source_chunk": "KAN-6_chunk_0",
-      "source": "CVV",
-      "target": "CARD VERIFICATION"
-    },
-    {
-      "relation": "not stored on",
-      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
-      "source": "PINS",
-      "target": "DATABASE"
-    },
-    {
-      "relation": "directly posted to",
-      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
-      "source": "CARD DATA",
-      "target": "STRIPE PAYMENT GATEWAY"
-    },
-    {
-      "relation": "returns",
-      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
-      "source": "STRIPE PAYMENT GATEWAY",
-      "target": "TOKEN"
-    },
-    {
-      "relation": "used for",
-      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
-      "source": "TOKEN",
-      "target": "TRANSACTIONS"
-    },
-    {
-      "relation": "only display",
-      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
-      "source": "RETURNING CARDS",
-      "target": "CARD BRAND"
-    },
-    {
-      "relation": "only display",
-      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
-      "source": "RETURNING CARDS",
-      "target": "LAST 4 DIGITS"
-    },
-    {
-      "relation": "helps identify expired cards for",
-      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
-      "source": "EXPIRY DATE",
-      "target": "USERS"
-    },
-    {
-      "relation": "is checked during",
-      "source_chunk": "KAN-6_chunk_0",
-      "source": "EXPIRY DATE",
-      "target": "CARD VERIFICATION"
+      "relation": "is selected from dropdown in",
+      "source_chunk": "KAN-10_chunk_0",
+      "source": "COUNTRY",
+      "target": "ADDRESS FORM"
     },
     {
       "relation": "contains",
-      "source": "store_credit_rules.txt",
-      "target": "store_credit_rules.txt_chunk_0"
+      "source": "confluence_98307",
+      "target": "confluence_98307_chunk_0"
+    },
+    {
+      "relation": "contains",
+      "source": "confluence_98307",
+      "target": "confluence_98307_chunk_1"
     },
     {
       "relation": "references",
-      "source": "store_credit_rules.txt_chunk_0",
+      "source": "confluence_98307_chunk_0",
+      "target": "COUPON CODE"
+    },
+    {
+      "relation": "references",
+      "source": "confluence_98307_chunk_0",
+      "target": "VALIDATION API"
+    },
+    {
+      "relation": "references",
+      "source": "confluence_98307_chunk_0",
+      "target": "CART SUBTOTAL"
+    },
+    {
+      "relation": "references",
+      "source": "confluence_98307_chunk_0",
+      "target": "STORE CREDIT WALLET"
+    },
+    {
+      "relation": "references",
+      "source": "confluence_98307_chunk_0",
+      "target": "CUSTOMER"
+    },
+    {
+      "relation": "references",
+      "source": "confluence_98307_chunk_0",
+      "target": "WALLET TABLE"
+    },
+    {
+      "relation": "next",
+      "source": "confluence_98307_chunk_0",
+      "target": "confluence_98307_chunk_1"
+    },
+    {
+      "relation": "is normalized and sent to",
+      "source_chunk": "confluence_98307_chunk_0",
+      "source": "COUPON CODE",
+      "target": "VALIDATION API"
+    },
+    {
+      "relation": "discount cannot exceed 50% of",
+      "source_chunk": "confluence_98307_chunk_0",
+      "source": "COUPON CODE",
+      "target": "CART SUBTOTAL"
+    },
+    {
+      "relation": "provides store credit to",
+      "source_chunk": "confluence_98307_chunk_0",
+      "source": "STORE CREDIT WALLET",
+      "target": "CUSTOMER"
+    },
+    {
+      "relation": "loads balance from",
+      "source_chunk": "confluence_98307_chunk_0",
+      "source": "STORE CREDIT WALLET",
+      "target": "WALLET TABLE"
+    },
+    {
+      "relation": "purchases",
+      "source_chunk": "reviews_policy.md_chunk_0",
+      "source": "CUSTOMER",
+      "target": "PRODUCT"
+    },
+    {
+      "relation": "wants to leave",
+      "source_chunk": "KAN-16_chunk_0",
+      "source": "CUSTOMER",
+      "target": "REVIEW"
+    },
+    {
+      "relation": "uploads optionally to",
+      "source_chunk": "reviews_policy.md_chunk_0",
+      "source": "CUSTOMER",
+      "target": "MEDIA"
+    },
+    {
+      "relation": "is dissatisfied with",
+      "source_chunk": "KAN-17_chunk_0",
+      "source": "CUSTOMER",
+      "target": "PURCHASE"
+    },
+    {
+      "relation": "wants to request",
+      "source_chunk": "KAN-17_chunk_0",
+      "source": "CUSTOMER",
+      "target": "RETURN & REFUND FLOW"
+    },
+    {
+      "relation": "selects",
+      "source_chunk": "KAN-17_chunk_0",
+      "source": "CUSTOMER",
+      "target": "RETURN REASON"
+    },
+    {
+      "relation": "purchased",
+      "source_chunk": "KAN-16_chunk_0",
+      "source": "CUSTOMER",
+      "target": "ITEM"
+    },
+    {
+      "relation": "wants to track",
+      "source_chunk": "KAN-14_chunk_0",
+      "source": "CUSTOMER",
+      "target": "ORDER SHIPMENT STATUS"
+    },
+    {
+      "relation": "chooses",
+      "source_chunk": "KAN-11_chunk_0",
+      "source": "CUSTOMER",
+      "target": "SHIPPING SPEED"
+    },
+    {
+      "relation": "sees",
+      "source_chunk": "KAN-11_chunk_0",
+      "source": "CUSTOMER",
+      "target": "DELIVERY ESTIMATE"
+    },
+    {
+      "relation": "sees",
+      "source_chunk": "KAN-11_chunk_0",
+      "source": "CUSTOMER",
+      "target": "SHIPPING COST"
+    },
+    {
+      "relation": "inputs",
+      "source_chunk": "KAN-10_chunk_0",
+      "source": "CUSTOMER",
+      "target": "SHIPPING ADDRESS"
+    },
+    {
+      "relation": "has",
+      "source_chunk": "KAN-9_chunk_0",
+      "source": "CUSTOMER",
       "target": "STORE CREDIT"
     },
     {
-      "relation": "references",
-      "source": "store_credit_rules.txt_chunk_0",
-      "target": "USER WALLET TABLE"
-    },
-    {
-      "relation": "references",
-      "source": "store_credit_rules.txt_chunk_0",
-      "target": "CREDIT CARD"
-    },
-    {
-      "relation": "references",
-      "source": "store_credit_rules.txt_chunk_0",
-      "target": "DEBIT CARD"
-    },
-    {
-      "relation": "references",
-      "source": "store_credit_rules.txt_chunk_0",
-      "target": "ORDER BALANCE"
-    },
-    {
-      "relation": "references",
-      "source": "store_credit_rules.txt_chunk_0",
-      "target": "COUPON CODE"
-    },
-    {
-      "relation": "references",
-      "source": "store_credit_rules.txt_chunk_0",
-      "target": "PROMOTIONAL DISCOUNT"
-    },
-    {
-      "relation": "references",
-      "source": "store_credit_rules.txt_chunk_0",
+      "relation": "wants to apply Store Credit to",
+      "source_chunk": "KAN-9_chunk_0",
+      "source": "CUSTOMER",
       "target": "ORDER TOTAL"
     },
     {
       "relation": "references",
-      "source": "store_credit_rules.txt_chunk_0",
+      "source": "confluence_98307_chunk_1",
       "target": "STORE CREDIT BALANCE"
     },
     {
-      "relation": "loaded dynamically from",
-      "source_chunk": "store_credit_rules.txt_chunk_0",
-      "source": "STORE CREDIT",
-      "target": "USER WALLET TABLE"
+      "relation": "references",
+      "source": "confluence_98307_chunk_1",
+      "target": "USER"
     },
     {
-      "relation": "can be combined with",
-      "source_chunk": "KAN-9_chunk_0",
-      "source": "STORE CREDIT",
+      "relation": "references",
+      "source": "confluence_98307_chunk_1",
+      "target": "WALLET TABLE"
+    },
+    {
+      "relation": "references",
+      "source": "confluence_98307_chunk_1",
       "target": "CREDIT CARD"
     },
     {
-      "relation": "can be combined with",
-      "source_chunk": "store_credit_rules.txt_chunk_0",
-      "source": "STORE CREDIT",
-      "target": "DEBIT CARD"
+      "relation": "references",
+      "source": "confluence_98307_chunk_1",
+      "target": "REMAINING BALANCE"
     },
     {
-      "relation": "used to pay",
-      "source_chunk": "store_credit_rules.txt_chunk_0",
-      "source": "STORE CREDIT",
-      "target": "ORDER BALANCE"
-    },
-    {
-      "relation": "cannot be combined with",
-      "source_chunk": "store_credit_rules.txt_chunk_0",
-      "source": "STORE CREDIT",
-      "target": "COUPON CODE"
-    },
-    {
-      "relation": "cannot be combined with",
-      "source_chunk": "store_credit_rules.txt_chunk_0",
-      "source": "STORE CREDIT",
-      "target": "PROMOTIONAL DISCOUNT"
-    },
-    {
-      "relation": "determines",
-      "source_chunk": "store_credit_rules.txt_chunk_0",
-      "source": "STORE CREDIT",
-      "target": "STORE CREDIT BALANCE"
-    },
-    {
-      "relation": "can be used partially if exceeds",
-      "source_chunk": "KAN-9_chunk_0",
-      "source": "STORE CREDIT",
-      "target": "ORDER TOTAL"
-    },
-    {
-      "relation": "cannot be combined with",
-      "source_chunk": "KAN-9_chunk_0",
-      "source": "STORE CREDIT",
+      "relation": "references",
+      "source": "confluence_98307_chunk_1",
       "target": "PROMOTIONAL COUPON CODE"
     },
     {
-      "relation": "processes payment for",
-      "source_chunk": "KAN-6_chunk_0",
+      "relation": "references",
+      "source": "confluence_98307_chunk_1",
+      "target": "CHECKOUT"
+    },
+    {
+      "relation": "is loaded from",
+      "source_chunk": "confluence_98307_chunk_1",
+      "source": "STORE CREDIT BALANCE",
+      "target": "WALLET TABLE"
+    },
+    {
+      "relation": "can be combined with",
+      "source_chunk": "confluence_98307_chunk_1",
+      "source": "STORE CREDIT BALANCE",
+      "target": "CREDIT CARD"
+    },
+    {
+      "relation": "pays",
+      "source_chunk": "confluence_98307_chunk_1",
+      "source": "STORE CREDIT BALANCE",
+      "target": "REMAINING BALANCE"
+    },
+    {
+      "relation": "cannot be combined with",
+      "source_chunk": "confluence_98307_chunk_1",
+      "source": "STORE CREDIT BALANCE",
+      "target": "PROMOTIONAL COUPON CODE"
+    },
+    {
+      "relation": "is used on",
+      "source_chunk": "confluence_98307_chunk_1",
+      "source": "STORE CREDIT BALANCE",
+      "target": "CHECKOUT"
+    },
+    {
+      "relation": "pays",
+      "source_chunk": "confluence_98307_chunk_1",
       "source": "CREDIT CARD",
-      "target": "ORDER"
+      "target": "REMAINING BALANCE"
     },
     {
-      "relation": "compared against for calculation",
-      "source_chunk": "store_credit_rules.txt_chunk_0",
-      "source": "ORDER TOTAL",
+      "relation": "is used on",
+      "source_chunk": "confluence_98307_chunk_1",
+      "source": "PROMOTIONAL COUPON CODE",
+      "target": "CHECKOUT"
+    },
+    {
+      "relation": "shows",
+      "source_chunk": "KAN-13_chunk_0",
+      "source": "CHECKOUT",
+      "target": "CHECKBOX"
+    },
+    {
+      "relation": "displays as",
+      "source_chunk": "KAN-13_chunk_0",
+      "source": "CHECKOUT",
+      "target": "SAVED CARDS"
+    },
+    {
+      "relation": "shows balance and option to apply",
+      "source_chunk": "KAN-9_chunk_0",
+      "source": "CHECKOUT",
       "target": "STORE CREDIT"
-    },
-    {
-      "relation": "determines",
-      "source_chunk": "store_credit_rules.txt_chunk_0",
-      "source": "ORDER TOTAL",
-      "target": "ORDER BALANCE"
     },
     {
       "relation": "contains",
@@ -2461,7 +2481,7 @@
       "relation": "has",
       "source_chunk": "KAN-11_chunk_0",
       "source": "ORDER",
-      "target": "TOTAL ORDER VALUE"
+      "target": "ORDER TOTAL"
     },
     {
       "relation": "contains",
@@ -2525,12 +2545,6 @@
       "target": "PASSWORD"
     },
     {
-      "relation": "is validated during",
-      "source_chunk": "KAN-4_chunk_0",
-      "source": "PASSWORD",
-      "target": "LOGIN"
-    },
-    {
       "relation": "sends to",
       "source_chunk": "guest_checkout_rules.txt_chunk_0",
       "source": "ORDER CONFIRMATION",
@@ -2566,65 +2580,157 @@
       "target": "order_tracking_page.aom_chunk_0"
     },
     {
-      "relation": "references",
-      "source": "order_tracking_page.aom_chunk_0",
-      "target": "ORDER TRACKING PAGE"
+      "relation": "contains",
+      "source": "pci_compliance_guidelines.md",
+      "target": "pci_compliance_guidelines.md_chunk_0"
     },
     {
       "relation": "references",
-      "source": "order_tracking_page.aom_chunk_0",
-      "target": "ORDER STATUS"
+      "source": "pci_compliance_guidelines.md_chunk_0",
+      "target": "APP"
     },
     {
       "relation": "references",
-      "source": "order_tracking_page.aom_chunk_0",
-      "target": "CARRIER STATUS DESCRIPTION"
+      "source": "pci_compliance_guidelines.md_chunk_0",
+      "target": "RAW CARD NUMBERS"
     },
     {
       "relation": "references",
-      "source": "order_tracking_page.aom_chunk_0",
-      "target": "CARRIER TRACKING LINK"
+      "source": "pci_compliance_guidelines.md_chunk_0",
+      "target": "CVV"
     },
     {
       "relation": "references",
-      "source": "order_tracking_page.aom_chunk_0",
-      "target": "CUSTOMER SUPPORT"
+      "source": "pci_compliance_guidelines.md_chunk_0",
+      "target": "PINS"
     },
     {
-      "relation": "displays",
-      "source_chunk": "order_tracking_page.aom_chunk_0",
-      "source": "ORDER TRACKING PAGE",
-      "target": "ORDER STATUS"
+      "relation": "references",
+      "source": "pci_compliance_guidelines.md_chunk_0",
+      "target": "DATABASE"
     },
     {
-      "relation": "displays",
-      "source_chunk": "order_tracking_page.aom_chunk_0",
-      "source": "ORDER TRACKING PAGE",
-      "target": "CARRIER STATUS DESCRIPTION"
+      "relation": "references",
+      "source": "pci_compliance_guidelines.md_chunk_0",
+      "target": "CARD DATA"
     },
     {
-      "relation": "provides access to",
-      "source_chunk": "order_tracking_page.aom_chunk_0",
-      "source": "ORDER TRACKING PAGE",
-      "target": "CARRIER TRACKING LINK"
+      "relation": "references",
+      "source": "pci_compliance_guidelines.md_chunk_0",
+      "target": "STRIPE PAYMENT GATEWAY"
     },
     {
-      "relation": "provides contact to",
-      "source_chunk": "order_tracking_page.aom_chunk_0",
-      "source": "ORDER TRACKING PAGE",
-      "target": "CUSTOMER SUPPORT"
+      "relation": "references",
+      "source": "pci_compliance_guidelines.md_chunk_0",
+      "target": "TOKEN"
     },
     {
-      "relation": "determines eligibility for",
-      "source_chunk": "reviews_policy.md_chunk_0",
-      "source": "ORDER STATUS",
-      "target": "CUSTOMER"
+      "relation": "references",
+      "source": "pci_compliance_guidelines.md_chunk_0",
+      "target": "TRANSACTIONS"
     },
     {
-      "relation": "displayed based on",
-      "source_chunk": "KAN-14_chunk_0",
-      "source": "CARRIER TRACKING LINK",
-      "target": "ORDER STATUS"
+      "relation": "references",
+      "source": "pci_compliance_guidelines.md_chunk_0",
+      "target": "RETURNING CARDS"
+    },
+    {
+      "relation": "references",
+      "source": "pci_compliance_guidelines.md_chunk_0",
+      "target": "CARD BRAND"
+    },
+    {
+      "relation": "references",
+      "source": "pci_compliance_guidelines.md_chunk_0",
+      "target": "LAST 4 DIGITS"
+    },
+    {
+      "relation": "references",
+      "source": "pci_compliance_guidelines.md_chunk_0",
+      "target": "EXPIRY DATE"
+    },
+    {
+      "relation": "references",
+      "source": "pci_compliance_guidelines.md_chunk_0",
+      "target": "USERS"
+    },
+    {
+      "relation": "must never store",
+      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
+      "source": "APP",
+      "target": "RAW CARD NUMBERS"
+    },
+    {
+      "relation": "must never store",
+      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
+      "source": "APP",
+      "target": "CVV"
+    },
+    {
+      "relation": "must never store",
+      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
+      "source": "APP",
+      "target": "PINS"
+    },
+    {
+      "relation": "not stored on",
+      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
+      "source": "RAW CARD NUMBERS",
+      "target": "DATABASE"
+    },
+    {
+      "relation": "not stored on",
+      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
+      "source": "CVV",
+      "target": "DATABASE"
+    },
+    {
+      "relation": "not stored on",
+      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
+      "source": "PINS",
+      "target": "DATABASE"
+    },
+    {
+      "relation": "directly posted to",
+      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
+      "source": "CARD DATA",
+      "target": "STRIPE PAYMENT GATEWAY"
+    },
+    {
+      "relation": "returns",
+      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
+      "source": "STRIPE PAYMENT GATEWAY",
+      "target": "TOKEN"
+    },
+    {
+      "relation": "used for",
+      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
+      "source": "TOKEN",
+      "target": "TRANSACTIONS"
+    },
+    {
+      "relation": "must display",
+      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
+      "source": "RETURNING CARDS",
+      "target": "CARD BRAND"
+    },
+    {
+      "relation": "must display",
+      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
+      "source": "RETURNING CARDS",
+      "target": "LAST 4 DIGITS"
+    },
+    {
+      "relation": "must display",
+      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
+      "source": "RETURNING CARDS",
+      "target": "EXPIRY DATE"
+    },
+    {
+      "relation": "helps identify expired cards for",
+      "source_chunk": "pci_compliance_guidelines.md_chunk_0",
+      "source": "EXPIRY DATE",
+      "target": "USERS"
     },
     {
       "relation": "contains",
@@ -2639,7 +2745,7 @@
     {
       "relation": "references",
       "source": "refund_policy.docx_chunk_0",
-      "target": "REFUND POLICY"
+      "target": "REFUND"
     },
     {
       "relation": "references",
@@ -2699,9 +2805,9 @@
       "target": "RETURN WINDOW"
     },
     {
-      "relation": "specifies",
+      "relation": "is processed via",
       "source_chunk": "refund_policy.docx_chunk_0",
-      "source": "REFUND POLICY",
+      "source": "REFUND",
       "target": "REFUND METHOD"
     },
     {
@@ -2757,6 +2863,60 @@
       "source_chunk": "refund_policy.docx_chunk_0",
       "source": "HOLIDAY RETURNS",
       "target": "STORE CREDIT"
+    },
+    {
+      "relation": "is loaded dynamically from",
+      "source_chunk": "store_credit_rules.txt_chunk_0",
+      "source": "STORE CREDIT",
+      "target": "USER WALLET TABLE"
+    },
+    {
+      "relation": "can be combined with",
+      "source_chunk": "KAN-9_chunk_0",
+      "source": "STORE CREDIT",
+      "target": "CREDIT CARD"
+    },
+    {
+      "relation": "can be combined with",
+      "source_chunk": "store_credit_rules.txt_chunk_0",
+      "source": "STORE CREDIT",
+      "target": "DEBIT CARD"
+    },
+    {
+      "relation": "cannot be combined with",
+      "source_chunk": "store_credit_rules.txt_chunk_0",
+      "source": "STORE CREDIT",
+      "target": "COUPON CODES"
+    },
+    {
+      "relation": "cannot be combined with",
+      "source_chunk": "store_credit_rules.txt_chunk_0",
+      "source": "STORE CREDIT",
+      "target": "PROMOTIONAL DISCOUNTS"
+    },
+    {
+      "relation": "influences",
+      "source_chunk": "store_credit_rules.txt_chunk_0",
+      "source": "STORE CREDIT",
+      "target": "ORDER BALANCE"
+    },
+    {
+      "relation": "influences",
+      "source_chunk": "store_credit_rules.txt_chunk_0",
+      "source": "STORE CREDIT",
+      "target": "STORE CREDIT BALANCE"
+    },
+    {
+      "relation": "can be applied to",
+      "source_chunk": "KAN-9_chunk_0",
+      "source": "STORE CREDIT",
+      "target": "ORDER TOTAL"
+    },
+    {
+      "relation": "cannot be combined with",
+      "source_chunk": "KAN-9_chunk_0",
+      "source": "STORE CREDIT",
+      "target": "PROMOTIONAL COUPON CODE"
     },
     {
       "relation": "contains",
@@ -2819,130 +2979,22 @@
       "target": "MODERATION API"
     },
     {
-      "relation": "purchases",
-      "source_chunk": "reviews_policy.md_chunk_0",
-      "source": "CUSTOMER",
-      "target": "PRODUCT"
-    },
-    {
-      "relation": "wants to leave",
-      "source_chunk": "KAN-16_chunk_0",
-      "source": "CUSTOMER",
-      "target": "REVIEW"
-    },
-    {
-      "relation": "uploads optionally to",
-      "source_chunk": "reviews_policy.md_chunk_0",
-      "source": "CUSTOMER",
-      "target": "MEDIA"
-    },
-    {
-      "relation": "dissatisfied with",
-      "source_chunk": "KAN-17_chunk_0",
-      "source": "CUSTOMER",
-      "target": "PURCHASE"
-    },
-    {
-      "relation": "wants to request",
-      "source_chunk": "KAN-17_chunk_0",
-      "source": "CUSTOMER",
-      "target": "RETURN & REFUND FLOW"
-    },
-    {
-      "relation": "selects",
-      "source_chunk": "KAN-17_chunk_0",
-      "source": "CUSTOMER",
-      "target": "RETURN REASON"
-    },
-    {
-      "relation": "purchased",
-      "source_chunk": "KAN-16_chunk_0",
-      "source": "CUSTOMER",
-      "target": "ITEM"
-    },
-    {
-      "relation": "wants to track",
-      "source_chunk": "KAN-14_chunk_0",
-      "source": "CUSTOMER",
-      "target": "ORDER SHIPMENT STATUS"
-    },
-    {
-      "relation": "chooses",
-      "source_chunk": "KAN-11_chunk_0",
-      "source": "CUSTOMER",
-      "target": "SHIPPING SPEED"
-    },
-    {
-      "relation": "sees",
-      "source_chunk": "KAN-11_chunk_0",
-      "source": "CUSTOMER",
-      "target": "DELIVERY ESTIMATE"
-    },
-    {
-      "relation": "sees",
-      "source_chunk": "KAN-11_chunk_0",
-      "source": "CUSTOMER",
-      "target": "SHIPPING COST"
-    },
-    {
-      "relation": "inputs",
-      "source_chunk": "KAN-10_chunk_0",
-      "source": "CUSTOMER",
-      "target": "SHIPPING ADDRESS"
-    },
-    {
-      "relation": "has",
-      "source_chunk": "KAN-9_chunk_0",
-      "source": "CUSTOMER",
-      "target": "STORE CREDIT"
-    },
-    {
-      "relation": "wants to apply Store Credit to",
-      "source_chunk": "KAN-9_chunk_0",
-      "source": "CUSTOMER",
-      "target": "ORDER TOTAL"
-    },
-    {
-      "relation": "initiates",
-      "source_chunk": "KAN-7_chunk_0",
-      "source": "CUSTOMER",
-      "target": "PAYMENT"
-    },
-    {
-      "relation": "wants to pay for",
-      "source_chunk": "KAN-6_chunk_0",
-      "source": "CUSTOMER",
-      "target": "CHECKOUT CART"
-    },
-    {
-      "relation": "uses to pay",
-      "source_chunk": "KAN-6_chunk_0",
-      "source": "CUSTOMER",
-      "target": "CREDIT CARD"
-    },
-    {
-      "relation": "sees",
-      "source_chunk": "KAN-6_chunk_0",
-      "source": "CUSTOMER",
-      "target": "ERROR MESSAGE"
-    },
-    {
-      "relation": "wants to apply",
-      "source_chunk": "KAN-5_chunk_0",
-      "source": "CUSTOMER",
-      "target": "DISCOUNT COUPON"
-    },
-    {
-      "relation": "interacts with",
-      "source_chunk": "KAN-5_chunk_0",
-      "source": "CUSTOMER",
-      "target": "CHECKOUT PAGE"
-    },
-    {
-      "relation": "is added to",
-      "source_chunk": "shopping_cart_rules.md_chunk_0",
+      "relation": "has associated",
+      "source_chunk": "KAN-8_chunk_0",
       "source": "PRODUCT",
-      "target": "CART"
+      "target": "PRODUCT INVENTORY"
+    },
+    {
+      "relation": "determines eligibility for",
+      "source_chunk": "reviews_policy.md_chunk_0",
+      "source": "ORDER STATUS",
+      "target": "CUSTOMER"
+    },
+    {
+      "relation": "follows",
+      "source_chunk": "KAN-14_chunk_0",
+      "source": "ORDER STATUS",
+      "target": "STATUS STATES"
     },
     {
       "relation": "must adhere to",
@@ -3036,39 +3088,48 @@
     {
       "relation": "references",
       "source": "search_filter_specs.docx_chunk_0",
-      "target": "DEPARTMENT"
+      "target": "DEPARTMENTS"
     },
     {
       "relation": "references",
       "source": "search_filter_specs.docx_chunk_0",
-      "target": "PRODUCT"
+      "target": "MINIMUM PRICE"
     },
     {
-      "relation": "applies",
+      "relation": "references",
+      "source": "search_filter_specs.docx_chunk_0",
+      "target": "MAXIMUM PRICE"
+    },
+    {
+      "relation": "references",
+      "source": "search_filter_specs.docx_chunk_0",
+      "target": "AVERAGE RATING"
+    },
+    {
+      "relation": "references",
+      "source": "search_filter_specs.docx_chunk_0",
+      "target": "SELECTED STAR VALUE"
+    },
+    {
+      "relation": "uses",
       "source_chunk": "search_filter_specs.docx_chunk_0",
       "source": "PRODUCT SEARCH",
       "target": "FILTER CATEGORY"
     },
     {
-      "relation": "generates",
-      "source_chunk": "search_filter_specs.docx_chunk_0",
-      "source": "PRODUCT SEARCH",
-      "target": "SEARCH RESULTS"
-    },
-    {
-      "relation": "is implemented by",
+      "relation": "includes",
       "source_chunk": "search_filter_specs.docx_chunk_0",
       "source": "FILTER CATEGORY",
       "target": "CATEGORY FILTER"
     },
     {
-      "relation": "is implemented by",
+      "relation": "includes",
       "source_chunk": "search_filter_specs.docx_chunk_0",
       "source": "FILTER CATEGORY",
       "target": "PRICE RANGE FILTER"
     },
     {
-      "relation": "is implemented by",
+      "relation": "includes",
       "source_chunk": "search_filter_specs.docx_chunk_0",
       "source": "FILTER CATEGORY",
       "target": "CUSTOMER RATING FILTER"
@@ -3080,22 +3141,58 @@
       "target": "SEARCH RESULTS"
     },
     {
-      "relation": "selects",
+      "relation": "selects from",
       "source_chunk": "search_filter_specs.docx_chunk_0",
       "source": "CATEGORY FILTER",
-      "target": "DEPARTMENT"
+      "target": "DEPARTMENTS"
     },
     {
-      "relation": "filters by price of",
+      "relation": "filters",
+      "source_chunk": "KAN-15_chunk_0",
+      "source": "CATEGORY FILTER",
+      "target": "PRODUCT"
+    },
+    {
+      "relation": "filters",
       "source_chunk": "search_filter_specs.docx_chunk_0",
+      "source": "PRICE RANGE FILTER",
+      "target": "SEARCH RESULTS"
+    },
+    {
+      "relation": "uses",
+      "source_chunk": "search_filter_specs.docx_chunk_0",
+      "source": "PRICE RANGE FILTER",
+      "target": "MINIMUM PRICE"
+    },
+    {
+      "relation": "uses",
+      "source_chunk": "search_filter_specs.docx_chunk_0",
+      "source": "PRICE RANGE FILTER",
+      "target": "MAXIMUM PRICE"
+    },
+    {
+      "relation": "filters",
+      "source_chunk": "KAN-15_chunk_0",
       "source": "PRICE RANGE FILTER",
       "target": "PRODUCT"
     },
     {
-      "relation": "filters by rating of",
+      "relation": "filters",
       "source_chunk": "search_filter_specs.docx_chunk_0",
       "source": "CUSTOMER RATING FILTER",
-      "target": "PRODUCT"
+      "target": "SEARCH RESULTS"
+    },
+    {
+      "relation": "compares to",
+      "source_chunk": "search_filter_specs.docx_chunk_0",
+      "source": "CUSTOMER RATING FILTER",
+      "target": "AVERAGE RATING"
+    },
+    {
+      "relation": "uses",
+      "source_chunk": "search_filter_specs.docx_chunk_0",
+      "source": "CUSTOMER RATING FILTER",
+      "target": "SELECTED STAR VALUE"
     },
     {
       "relation": "contains",
@@ -3110,32 +3207,32 @@
     {
       "relation": "references",
       "source": "shipping_address_page.aom_chunk_0",
-      "target": "FULL NAME TEXTBOX"
+      "target": "FULL NAME"
     },
     {
       "relation": "references",
       "source": "shipping_address_page.aom_chunk_0",
-      "target": "STREET ADDRESS TEXTBOX"
+      "target": "STREET ADDRESS"
     },
     {
       "relation": "references",
       "source": "shipping_address_page.aom_chunk_0",
-      "target": "CITY TEXTBOX"
+      "target": "CITY"
     },
     {
       "relation": "references",
       "source": "shipping_address_page.aom_chunk_0",
-      "target": "COUNTRY COMBOBOX"
+      "target": "COUNTRY"
     },
     {
       "relation": "references",
       "source": "shipping_address_page.aom_chunk_0",
-      "target": "STATE/PROVINCE TEXTBOX"
+      "target": "STATE/PROVINCE"
     },
     {
       "relation": "references",
       "source": "shipping_address_page.aom_chunk_0",
-      "target": "ZIP/POSTAL CODE TEXTBOX"
+      "target": "ZIP/POSTAL CODE"
     },
     {
       "relation": "references",
@@ -3143,45 +3240,40 @@
       "target": "SUBMIT ADDRESS BUTTON"
     },
     {
-      "relation": "references",
-      "source": "shipping_address_page.aom_chunk_0",
-      "target": "USER"
+      "relation": "contains",
+      "source_chunk": "shipping_address_page.aom_chunk_0",
+      "source": "SHIPPING ADDRESS PAGE",
+      "target": "FULL NAME"
     },
     {
       "relation": "contains",
       "source_chunk": "shipping_address_page.aom_chunk_0",
       "source": "SHIPPING ADDRESS PAGE",
-      "target": "FULL NAME TEXTBOX"
+      "target": "STREET ADDRESS"
     },
     {
       "relation": "contains",
       "source_chunk": "shipping_address_page.aom_chunk_0",
       "source": "SHIPPING ADDRESS PAGE",
-      "target": "STREET ADDRESS TEXTBOX"
+      "target": "CITY"
     },
     {
       "relation": "contains",
       "source_chunk": "shipping_address_page.aom_chunk_0",
       "source": "SHIPPING ADDRESS PAGE",
-      "target": "CITY TEXTBOX"
+      "target": "COUNTRY"
     },
     {
       "relation": "contains",
       "source_chunk": "shipping_address_page.aom_chunk_0",
       "source": "SHIPPING ADDRESS PAGE",
-      "target": "COUNTRY COMBOBOX"
+      "target": "STATE/PROVINCE"
     },
     {
       "relation": "contains",
       "source_chunk": "shipping_address_page.aom_chunk_0",
       "source": "SHIPPING ADDRESS PAGE",
-      "target": "STATE/PROVINCE TEXTBOX"
-    },
-    {
-      "relation": "contains",
-      "source_chunk": "shipping_address_page.aom_chunk_0",
-      "source": "SHIPPING ADDRESS PAGE",
-      "target": "ZIP/POSTAL CODE TEXTBOX"
+      "target": "ZIP/POSTAL CODE"
     },
     {
       "relation": "contains",
@@ -3202,12 +3294,7 @@
     {
       "relation": "references",
       "source": "shopping_cart_rules.md_chunk_0",
-      "target": "QUANTITY"
-    },
-    {
-      "relation": "references",
-      "source": "shopping_cart_rules.md_chunk_0",
-      "target": "INVENTORY"
+      "target": "SHOPPING CART"
     },
     {
       "relation": "references",
@@ -3217,7 +3304,7 @@
     {
       "relation": "references",
       "source": "shopping_cart_rules.md_chunk_0",
-      "target": "ERROR MESSAGE"
+      "target": "INVENTORY"
     },
     {
       "relation": "references",
@@ -3227,17 +3314,7 @@
     {
       "relation": "references",
       "source": "shopping_cart_rules.md_chunk_0",
-      "target": "PAGE"
-    },
-    {
-      "relation": "references",
-      "source": "shopping_cart_rules.md_chunk_0",
-      "target": "PRODUCT"
-    },
-    {
-      "relation": "references",
-      "source": "shopping_cart_rules.md_chunk_0",
-      "target": "CART"
+      "target": "ERROR MESSAGE"
     },
     {
       "relation": "references",
@@ -3250,33 +3327,40 @@
       "target": "SHIPPING BADGE"
     },
     {
-      "relation": "references",
-      "source": "shopping_cart_rules.md_chunk_0",
-      "target": "FREE SHIPPING THRESHOLD"
-    },
-    {
-      "relation": "has a",
+      "relation": "is added to",
       "source_chunk": "shopping_cart_rules.md_chunk_0",
       "source": "ITEM",
-      "target": "QUANTITY"
+      "target": "SHOPPING CART"
     },
     {
-      "relation": "is limited per",
+      "relation": "contains",
       "source_chunk": "shopping_cart_rules.md_chunk_0",
-      "source": "QUANTITY",
+      "source": "SHOPPING CART",
       "target": "ITEM"
     },
     {
-      "relation": "changes",
-      "source_chunk": "shopping_cart_rules.md_chunk_0",
-      "source": "QUANTITY",
+      "relation": "updates",
+      "source_chunk": "KAN-8_chunk_0",
+      "source": "SHOPPING CART",
       "target": "SUBTOTAL"
     },
     {
-      "relation": "determines available",
+      "relation": "contains",
+      "source_chunk": "KAN-8_chunk_0",
+      "source": "SHOPPING CART",
+      "target": "CART ITEM"
+    },
+    {
+      "relation": "displays based on",
+      "source_chunk": "KAN-8_chunk_0",
+      "source": "SHOPPING CART",
+      "target": "WARNING MESSAGE"
+    },
+    {
+      "relation": "tracks stock for",
       "source_chunk": "shopping_cart_rules.md_chunk_0",
       "source": "INVENTORY",
-      "target": "QUANTITY"
+      "target": "ITEM"
     },
     {
       "relation": "triggers display of",
@@ -3285,34 +3369,236 @@
       "target": "ERROR MESSAGE"
     },
     {
-      "relation": "updates on",
+      "relation": "updates dynamically on",
       "source_chunk": "shopping_cart_rules.md_chunk_0",
       "source": "SUBTOTAL",
-      "target": "PAGE"
+      "target": "SHOPPING CART"
     },
     {
-      "relation": "determines display of",
+      "relation": "conditions display of",
       "source_chunk": "shopping_cart_rules.md_chunk_0",
       "source": "SUBTOTAL",
-      "target": "SHIPPING BADGE"
-    },
-    {
-      "relation": "increments item",
-      "source_chunk": "shopping_cart_rules.md_chunk_0",
-      "source": "CART",
-      "target": "QUANTITY"
-    },
-    {
-      "relation": "triggers for removal if total over $100",
-      "source_chunk": "shopping_cart_rules.md_chunk_0",
-      "source": "CART",
       "target": "CONFIRMATION PROMPT"
     },
     {
-      "relation": "is related to",
+      "relation": "conditions display of",
       "source_chunk": "shopping_cart_rules.md_chunk_0",
-      "source": "FREE SHIPPING THRESHOLD",
+      "source": "SUBTOTAL",
       "target": "SHIPPING BADGE"
+    },
+    {
+      "relation": "contains",
+      "source": "store_credit_rules.txt",
+      "target": "store_credit_rules.txt_chunk_0"
+    },
+    {
+      "relation": "references",
+      "source": "store_credit_rules.txt_chunk_0",
+      "target": "STORE CREDIT"
+    },
+    {
+      "relation": "references",
+      "source": "store_credit_rules.txt_chunk_0",
+      "target": "USER WALLET TABLE"
+    },
+    {
+      "relation": "references",
+      "source": "store_credit_rules.txt_chunk_0",
+      "target": "CREDIT CARD"
+    },
+    {
+      "relation": "references",
+      "source": "store_credit_rules.txt_chunk_0",
+      "target": "DEBIT CARD"
+    },
+    {
+      "relation": "references",
+      "source": "store_credit_rules.txt_chunk_0",
+      "target": "COUPON CODES"
+    },
+    {
+      "relation": "references",
+      "source": "store_credit_rules.txt_chunk_0",
+      "target": "PROMOTIONAL DISCOUNTS"
+    },
+    {
+      "relation": "references",
+      "source": "store_credit_rules.txt_chunk_0",
+      "target": "ORDER TOTAL"
+    },
+    {
+      "relation": "references",
+      "source": "store_credit_rules.txt_chunk_0",
+      "target": "ORDER BALANCE"
+    },
+    {
+      "relation": "references",
+      "source": "store_credit_rules.txt_chunk_0",
+      "target": "STORE CREDIT BALANCE"
+    },
+    {
+      "relation": "determines calculation of",
+      "source_chunk": "store_credit_rules.txt_chunk_0",
+      "source": "ORDER TOTAL",
+      "target": "STORE CREDIT"
+    },
+    {
+      "relation": "influences",
+      "source_chunk": "store_credit_rules.txt_chunk_0",
+      "source": "ORDER TOTAL",
+      "target": "ORDER BALANCE"
+    },
+    {
+      "relation": "influences",
+      "source_chunk": "store_credit_rules.txt_chunk_0",
+      "source": "ORDER TOTAL",
+      "target": "STORE CREDIT BALANCE"
+    },
+    {
+      "relation": "contains",
+      "source": "user_auth_workflow.docx",
+      "target": "user_auth_workflow.docx_chunk_0"
+    },
+    {
+      "relation": "contains",
+      "source": "user_auth_workflow.docx",
+      "target": "user_auth_workflow.docx_chunk_1"
+    },
+    {
+      "relation": "references",
+      "source": "user_auth_workflow.docx_chunk_0",
+      "target": "USER"
+    },
+    {
+      "relation": "references",
+      "source": "user_auth_workflow.docx_chunk_0",
+      "target": "AUTHENTICATION SYSTEM"
+    },
+    {
+      "relation": "references",
+      "source": "user_auth_workflow.docx_chunk_0",
+      "target": "LOGIN FLOW"
+    },
+    {
+      "relation": "references",
+      "source": "user_auth_workflow.docx_chunk_0",
+      "target": "QA VALIDATION"
+    },
+    {
+      "relation": "references",
+      "source": "user_auth_workflow.docx_chunk_0",
+      "target": "PASSWORD VALIDATION RULE"
+    },
+    {
+      "relation": "references",
+      "source": "user_auth_workflow.docx_chunk_0",
+      "target": "SECURITY REQUIREMENT"
+    },
+    {
+      "relation": "references",
+      "source": "user_auth_workflow.docx_chunk_0",
+      "target": "ACCOUNT LOCK"
+    },
+    {
+      "relation": "references",
+      "source": "user_auth_workflow.docx_chunk_0",
+      "target": "EMAIL NOTIFICATION"
+    },
+    {
+      "relation": "references",
+      "source": "user_auth_workflow.docx_chunk_0",
+      "target": "UI ERROR MESSAGE"
+    },
+    {
+      "relation": "next",
+      "source": "user_auth_workflow.docx_chunk_0",
+      "target": "user_auth_workflow.docx_chunk_1"
+    },
+    {
+      "relation": "enforces",
+      "source_chunk": "user_auth_workflow.docx_chunk_0",
+      "source": "AUTHENTICATION SYSTEM",
+      "target": "PASSWORD VALIDATION RULE"
+    },
+    {
+      "relation": "adheres to",
+      "source_chunk": "user_auth_workflow.docx_chunk_0",
+      "source": "AUTHENTICATION SYSTEM",
+      "target": "SECURITY REQUIREMENT"
+    },
+    {
+      "relation": "displays",
+      "source_chunk": "user_auth_workflow.docx_chunk_0",
+      "source": "AUTHENTICATION SYSTEM",
+      "target": "UI ERROR MESSAGE"
+    },
+    {
+      "relation": "is part of",
+      "source_chunk": "user_auth_workflow.docx_chunk_0",
+      "source": "LOGIN FLOW",
+      "target": "AUTHENTICATION SYSTEM"
+    },
+    {
+      "relation": "validates",
+      "source_chunk": "user_auth_workflow.docx_chunk_0",
+      "source": "QA VALIDATION",
+      "target": "AUTHENTICATION SYSTEM"
+    },
+    {
+      "relation": "corresponds to",
+      "source_chunk": "user_auth_workflow.docx_chunk_0",
+      "source": "PASSWORD VALIDATION RULE",
+      "target": "UI ERROR MESSAGE"
+    },
+    {
+      "relation": "sends",
+      "source_chunk": "user_auth_workflow.docx_chunk_0",
+      "source": "ACCOUNT LOCK",
+      "target": "EMAIL NOTIFICATION"
+    },
+    {
+      "relation": "references",
+      "source": "user_auth_workflow.docx_chunk_1",
+      "target": "EMAIL"
+    },
+    {
+      "relation": "references",
+      "source": "user_auth_workflow.docx_chunk_1",
+      "target": "PASSWORD LENGTH"
+    },
+    {
+      "relation": "references",
+      "source": "user_auth_workflow.docx_chunk_1",
+      "target": "PASSWORD COMPLEXITY"
+    },
+    {
+      "relation": "references",
+      "source": "user_auth_workflow.docx_chunk_1",
+      "target": "UI ERROR MESSAGE"
+    },
+    {
+      "relation": "triggers",
+      "source_chunk": "user_auth_workflow.docx_chunk_1",
+      "source": "EMAIL",
+      "target": "UI ERROR MESSAGE"
+    },
+    {
+      "relation": "triggers",
+      "source_chunk": "user_auth_workflow.docx_chunk_1",
+      "source": "PASSWORD LENGTH",
+      "target": "UI ERROR MESSAGE"
+    },
+    {
+      "relation": "triggers",
+      "source_chunk": "user_auth_workflow.docx_chunk_1",
+      "source": "PASSWORD COMPLEXITY",
+      "target": "UI ERROR MESSAGE"
+    },
+    {
+      "relation": "processes",
+      "source_chunk": "approved_test_cases/login_style_guide.xlsx_chunk_1",
+      "source": "LOGIN TO PORTAL BUTTON",
+      "target": "VALID CREDENTIALS"
     },
     {
       "relation": "contains",
@@ -3365,12 +3651,7 @@
       "target": "WAREHOUSE"
     },
     {
-      "relation": "references",
-      "source": "KAN-17_chunk_0",
-      "target": "ITEM"
-    },
-    {
-      "relation": "operates within",
+      "relation": "must be within",
       "source_chunk": "KAN-17_chunk_0",
       "source": "RETURN & REFUND FLOW",
       "target": "ELIGIBLE WINDOW"
@@ -3388,22 +3669,16 @@
       "target": "ORIGINAL PAYMENT METHOD"
     },
     {
-      "relation": "processes refund once received by",
-      "source_chunk": "KAN-17_chunk_0",
-      "source": "RETURN & REFUND FLOW",
-      "target": "ITEM"
-    },
-    {
-      "relation": "calculated from",
+      "relation": "is calculated from",
       "source_chunk": "KAN-17_chunk_0",
       "source": "ELIGIBLE WINDOW",
       "target": "DELIVERY DATE"
     },
     {
-      "relation": "marks as received",
+      "relation": "marks item as received for",
       "source_chunk": "KAN-17_chunk_0",
       "source": "WAREHOUSE",
-      "target": "ITEM"
+      "target": "RETURN & REFUND FLOW"
     },
     {
       "relation": "contains",
@@ -3444,6 +3719,12 @@
       "relation": "references",
       "source": "KAN-16_chunk_0",
       "target": "VERIFIED PURCHASER"
+    },
+    {
+      "relation": "is a type of",
+      "source_chunk": "KAN-16_chunk_0",
+      "source": "VERIFIED PURCHASER",
+      "target": "CUSTOMER"
     },
     {
       "relation": "is permitted to submit",
@@ -3497,15 +3778,21 @@
       "target": "SORTING OPTION"
     },
     {
-      "relation": "contains",
+      "relation": "matches against title, tags, and description of",
       "source_chunk": "KAN-15_chunk_0",
-      "source": "PRODUCT CATALOG",
+      "source": "SEARCH INPUT",
       "target": "PRODUCT"
     },
     {
-      "relation": "matches titles, tags, and descriptions of",
+      "relation": "filters",
       "source_chunk": "KAN-15_chunk_0",
-      "source": "SEARCH INPUT",
+      "source": "RATING FILTER",
+      "target": "PRODUCT"
+    },
+    {
+      "relation": "sorts",
+      "source_chunk": "KAN-15_chunk_0",
+      "source": "SORTING OPTION",
       "target": "PRODUCT"
     },
     {
@@ -3549,19 +3836,13 @@
       "target": "ORDER STATUS"
     },
     {
-      "relation": "follows",
-      "source_chunk": "KAN-14_chunk_0",
-      "source": "ORDER SHIPMENT STATUS",
-      "target": "STATUS STATES"
-    },
-    {
       "relation": "must display",
       "source_chunk": "KAN-14_chunk_0",
       "source": "ORDER HISTORY PAGE",
       "target": "ACTIVE SHIPMENTS"
     },
     {
-      "relation": "displays",
+      "relation": "displays when Order Status is 'Shipped'",
       "source_chunk": "KAN-14_chunk_0",
       "source": "ORDER HISTORY PAGE",
       "target": "CARRIER TRACKING LINK"
@@ -3618,34 +3899,10 @@
       "target": "CREDIT CARD DETAILS"
     },
     {
-      "relation": "interacts with during purchase",
-      "source_chunk": "KAN-13_chunk_0",
-      "source": "RETURNING CUSTOMER",
-      "target": "CHECKOUT"
-    },
-    {
-      "relation": "are tokenized through",
+      "relation": "must be tokenized through",
       "source_chunk": "KAN-13_chunk_0",
       "source": "CREDIT CARD DETAILS",
       "target": "PAYMENT GATEWAY"
-    },
-    {
-      "relation": "undergoes",
-      "source_chunk": "KAN-13_chunk_0",
-      "source": "CREDIT CARD DETAILS",
-      "target": "TOKENIZATION"
-    },
-    {
-      "relation": "displays",
-      "source_chunk": "KAN-13_chunk_0",
-      "source": "CHECKOUT",
-      "target": "CHECKBOX"
-    },
-    {
-      "relation": "shows balance and option to apply",
-      "source_chunk": "KAN-9_chunk_0",
-      "source": "CHECKOUT",
-      "target": "STORE CREDIT"
     },
     {
       "relation": "performs",
@@ -3654,10 +3911,10 @@
       "target": "TOKENIZATION"
     },
     {
-      "relation": "are displayed in",
+      "relation": "secures",
       "source_chunk": "KAN-13_chunk_0",
-      "source": "SAVED CARDS",
-      "target": "CHECKOUT"
+      "source": "TOKENIZATION",
+      "target": "CREDIT CARD DETAILS"
     },
     {
       "relation": "are presented as",
@@ -3727,10 +3984,16 @@
       "target": "CHECKOUT FLOW"
     },
     {
-      "relation": "wants to bypass",
+      "relation": "wants to avoid",
       "source_chunk": "KAN-12_chunk_0",
       "source": "GUEST SHOPPER",
       "target": "ACCOUNT CREATION"
+    },
+    {
+      "relation": "uses",
+      "source_chunk": "KAN-12_chunk_0",
+      "source": "GUEST SHOPPER",
+      "target": "CHECKOUT AS GUEST OPTION"
     },
     {
       "relation": "collects",
@@ -3755,12 +4018,6 @@
       "source_chunk": "KAN-12_chunk_0",
       "source": "ORDER CONFIRMATION PAGE",
       "target": "CREATE ACCOUNT OPTION"
-    },
-    {
-      "relation": "shows",
-      "source_chunk": "KAN-7_chunk_0",
-      "source": "ORDER CONFIRMATION PAGE",
-      "target": "ORDER ID"
     },
     {
       "relation": "converts guest to",
@@ -3806,13 +4063,7 @@
     {
       "relation": "references",
       "source": "KAN-11_chunk_0",
-      "target": "TOTAL ORDER VALUE"
-    },
-    {
-      "relation": "determines",
-      "source_chunk": "KAN-11_chunk_0",
-      "source": "SHIPPING SPEED",
-      "target": "DELIVERY ESTIMATE"
+      "target": "ORDER TOTAL"
     },
     {
       "relation": "calculated dynamically based on",
@@ -3827,10 +4078,10 @@
       "target": "SHIPPING SPEED"
     },
     {
-      "relation": "is free standard if order value is over",
+      "relation": "is free standard if order total is over",
       "source_chunk": "KAN-11_chunk_0",
       "source": "SHIPPING COST",
-      "target": "TOTAL ORDER VALUE"
+      "target": "ORDER TOTAL"
     },
     {
       "relation": "contains",
@@ -3883,18 +4134,6 @@
       "target": "ERROR MESSAGE"
     },
     {
-      "relation": "is entered into",
-      "source_chunk": "KAN-10_chunk_0",
-      "source": "SHIPPING ADDRESS",
-      "target": "ADDRESS FORM"
-    },
-    {
-      "relation": "triggers display of if unrecognized",
-      "source_chunk": "KAN-10_chunk_0",
-      "source": "SHIPPING ADDRESS",
-      "target": "ERROR MESSAGE"
-    },
-    {
       "relation": "requires",
       "source_chunk": "KAN-10_chunk_0",
       "source": "ADDRESS FORM",
@@ -3923,18 +4162,6 @@
       "source_chunk": "KAN-10_chunk_0",
       "source": "ADDRESS FORM",
       "target": "ZIP CODE"
-    },
-    {
-      "relation": "is selected from dropdown in",
-      "source_chunk": "KAN-10_chunk_0",
-      "source": "COUNTRY",
-      "target": "ADDRESS FORM"
-    },
-    {
-      "relation": "must match formatting for",
-      "source_chunk": "KAN-10_chunk_0",
-      "source": "ZIP CODE",
-      "target": "COUNTRY"
     },
     {
       "relation": "contains",
@@ -3994,6 +4221,11 @@
     {
       "relation": "references",
       "source": "KAN-8_chunk_0",
+      "target": "CART ITEM"
+    },
+    {
+      "relation": "references",
+      "source": "KAN-8_chunk_0",
       "target": "SEARCH PAGE"
     },
     {
@@ -4009,7 +4241,7 @@
     {
       "relation": "references",
       "source": "KAN-8_chunk_0",
-      "target": "ITEM QUANTITY"
+      "target": "IN-CART CONTROLS"
     },
     {
       "relation": "references",
@@ -4039,46 +4271,34 @@
       "target": "PRODUCT"
     },
     {
-      "relation": "allows increasing/decreasing",
+      "relation": "adds products from",
       "source_chunk": "KAN-8_chunk_0",
-      "source": "SHOPPING CART",
-      "target": "ITEM QUANTITY"
+      "source": "SHOPPER",
+      "target": "SEARCH PAGE"
     },
     {
-      "relation": "updates upon item removal",
+      "relation": "adds products from",
       "source_chunk": "KAN-8_chunk_0",
-      "source": "SHOPPING CART",
-      "target": "SUBTOTAL"
+      "source": "SHOPPER",
+      "target": "PRODUCT DETAIL PAGE"
     },
     {
-      "relation": "checks for item availability",
-      "source_chunk": "KAN-8_chunk_0",
-      "source": "SHOPPING CART",
-      "target": "PRODUCT INVENTORY"
-    },
-    {
-      "relation": "allows adding products to",
-      "source_chunk": "KAN-8_chunk_0",
-      "source": "SEARCH PAGE",
-      "target": "SHOPPING CART"
-    },
-    {
-      "relation": "allows adding products to",
-      "source_chunk": "KAN-8_chunk_0",
-      "source": "PRODUCT DETAIL PAGE",
-      "target": "SHOPPING CART"
-    },
-    {
-      "relation": "displays count of total",
+      "relation": "displays count of items in",
       "source_chunk": "KAN-8_chunk_0",
       "source": "CART ICON",
-      "target": "ITEM QUANTITY"
+      "target": "SHOPPING CART"
     },
     {
-      "relation": "triggers if low",
+      "relation": "allow increasing/decreasing quantity of",
+      "source_chunk": "KAN-8_chunk_0",
+      "source": "IN-CART CONTROLS",
+      "target": "CART ITEM"
+    },
+    {
+      "relation": "tracks stock of",
       "source_chunk": "KAN-8_chunk_0",
       "source": "PRODUCT INVENTORY",
-      "target": "WARNING MESSAGE"
+      "target": "PRODUCT"
     },
     {
       "relation": "contains",
@@ -4086,163 +4306,9 @@
       "target": "KAN-7_chunk_0"
     },
     {
-      "relation": "references",
-      "source": "KAN-7_chunk_0",
-      "target": "CUSTOMER"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-7_chunk_0",
-      "target": "ORDER CONFIRMATION PAGE"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-7_chunk_0",
-      "target": "EMAIL INVOICE"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-7_chunk_0",
-      "target": "PAYMENT"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-7_chunk_0",
-      "target": "ORDER ID"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-7_chunk_0",
-      "target": "PURCHASED ITEMS"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-7_chunk_0",
-      "target": "TAX"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-7_chunk_0",
-      "target": "DISCOUNTS"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-7_chunk_0",
-      "target": "TOTAL"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-7_chunk_0",
-      "target": "SHIPPING STATUS LINK"
-    },
-    {
-      "relation": "contains",
-      "source_chunk": "KAN-7_chunk_0",
-      "source": "EMAIL INVOICE",
-      "target": "PURCHASED ITEMS"
-    },
-    {
-      "relation": "contains",
-      "source_chunk": "KAN-7_chunk_0",
-      "source": "EMAIL INVOICE",
-      "target": "TAX"
-    },
-    {
-      "relation": "contains",
-      "source_chunk": "KAN-7_chunk_0",
-      "source": "EMAIL INVOICE",
-      "target": "DISCOUNTS"
-    },
-    {
-      "relation": "contains",
-      "source_chunk": "KAN-7_chunk_0",
-      "source": "EMAIL INVOICE",
-      "target": "TOTAL"
-    },
-    {
-      "relation": "contains",
-      "source_chunk": "KAN-7_chunk_0",
-      "source": "EMAIL INVOICE",
-      "target": "SHIPPING STATUS LINK"
-    },
-    {
-      "relation": "redirects to",
-      "source_chunk": "KAN-7_chunk_0",
-      "source": "PAYMENT",
-      "target": "ORDER CONFIRMATION PAGE"
-    },
-    {
-      "relation": "triggers sending of",
-      "source_chunk": "KAN-7_chunk_0",
-      "source": "PAYMENT",
-      "target": "EMAIL INVOICE"
-    },
-    {
       "relation": "contains",
       "source": "KAN-6",
       "target": "KAN-6_chunk_0"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-6_chunk_0",
-      "target": "CUSTOMER"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-6_chunk_0",
-      "target": "CHECKOUT CART"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-6_chunk_0",
-      "target": "CREDIT CARD"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-6_chunk_0",
-      "target": "ORDER"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-6_chunk_0",
-      "target": "CREDIT CARD NUMBER"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-6_chunk_0",
-      "target": "LUHN ALGORITHM"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-6_chunk_0",
-      "target": "EXPIRY DATE"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-6_chunk_0",
-      "target": "CVV"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-6_chunk_0",
-      "target": "ERROR MESSAGE"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-6_chunk_0",
-      "target": "CARD VERIFICATION"
-    },
-    {
-      "relation": "is validated by",
-      "source_chunk": "KAN-6_chunk_0",
-      "source": "CREDIT CARD NUMBER",
-      "target": "LUHN ALGORITHM"
-    },
-    {
-      "relation": "displays if fails",
-      "source_chunk": "KAN-6_chunk_0",
-      "source": "CARD VERIFICATION",
-      "target": "ERROR MESSAGE"
     },
     {
       "relation": "contains",
@@ -4250,265 +4316,9 @@
       "target": "KAN-5_chunk_0"
     },
     {
-      "relation": "references",
-      "source": "KAN-5_chunk_0",
-      "target": "CUSTOMER"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-5_chunk_0",
-      "target": "DISCOUNT COUPON"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-5_chunk_0",
-      "target": "CHECKOUT PAGE"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-5_chunk_0",
-      "target": "COUPON CODE INPUT BOX"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-5_chunk_0",
-      "target": "COUPON CODE VALIDATION"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-5_chunk_0",
-      "target": "ORDER"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-5_chunk_0",
-      "target": "TOTAL CART VALUE"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-5_chunk_0",
-      "target": "DISCOUNT LINE ITEM"
-    },
-    {
-      "relation": "reduces amount of",
-      "source_chunk": "KAN-5_chunk_0",
-      "source": "DISCOUNT COUPON",
-      "target": "ORDER"
-    },
-    {
-      "relation": "cannot exceed 50% of",
-      "source_chunk": "KAN-5_chunk_0",
-      "source": "DISCOUNT COUPON",
-      "target": "TOTAL CART VALUE"
-    },
-    {
-      "relation": "visible on",
-      "source_chunk": "KAN-5_chunk_0",
-      "source": "COUPON CODE INPUT BOX",
-      "target": "CHECKOUT PAGE"
-    },
-    {
-      "relation": "validates",
-      "source_chunk": "KAN-5_chunk_0",
-      "source": "COUPON CODE VALIDATION",
-      "target": "DISCOUNT COUPON"
-    },
-    {
-      "relation": "subtracted from total of",
-      "source_chunk": "KAN-5_chunk_0",
-      "source": "DISCOUNT LINE ITEM",
-      "target": "ORDER"
-    },
-    {
-      "relation": "contains",
-      "source": "KAN-4",
-      "target": "KAN-4_chunk_0"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-4_chunk_0",
-      "target": "REGISTERED CUSTOMER"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-4_chunk_0",
-      "target": "E-COMMERCE APP"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-4_chunk_0",
-      "target": "LOGIN"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-4_chunk_0",
-      "target": "CART"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-4_chunk_0",
-      "target": "PROFILE"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-4_chunk_0",
-      "target": "EMAIL"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-4_chunk_0",
-      "target": "PASSWORD"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-4_chunk_0",
-      "target": "ERROR MESSAGE"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-4_chunk_0",
-      "target": "ACCOUNT LOCKOUT"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-4_chunk_0",
-      "target": "CHECKOUT PAGE"
-    },
-    {
-      "relation": "wants to securely perform",
-      "source_chunk": "KAN-4_chunk_0",
-      "source": "REGISTERED CUSTOMER",
-      "target": "LOGIN"
-    },
-    {
-      "relation": "provides for login",
-      "source_chunk": "KAN-4_chunk_0",
-      "source": "REGISTERED CUSTOMER",
-      "target": "EMAIL"
-    },
-    {
-      "relation": "provides for login",
-      "source_chunk": "KAN-4_chunk_0",
-      "source": "REGISTERED CUSTOMER",
-      "target": "PASSWORD"
-    },
-    {
-      "relation": "occurs within",
-      "source_chunk": "KAN-4_chunk_0",
-      "source": "LOGIN",
-      "target": "E-COMMERCE APP"
-    },
-    {
-      "relation": "results in loading",
-      "source_chunk": "KAN-4_chunk_0",
-      "source": "LOGIN",
-      "target": "CART"
-    },
-    {
-      "relation": "results in loading",
-      "source_chunk": "KAN-4_chunk_0",
-      "source": "LOGIN",
-      "target": "PROFILE"
-    },
-    {
-      "relation": "displays upon invalid credentials",
-      "source_chunk": "KAN-4_chunk_0",
-      "source": "LOGIN",
-      "target": "ERROR MESSAGE"
-    },
-    {
-      "relation": "triggers after multiple failures",
-      "source_chunk": "KAN-4_chunk_0",
-      "source": "LOGIN",
-      "target": "ACCOUNT LOCKOUT"
-    },
-    {
-      "relation": "redirects to upon success",
-      "source_chunk": "KAN-4_chunk_0",
-      "source": "LOGIN",
-      "target": "CHECKOUT PAGE"
-    },
-    {
       "relation": "contains",
       "source": "KAN-3",
       "target": "KAN-3_chunk_0"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-3_chunk_0",
-      "target": "JIRA TICKET"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-3_chunk_0",
-      "target": "JIRA TICKET KEY"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-3_chunk_0",
-      "target": "SUMMARY"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-3_chunk_0",
-      "target": "STATUS"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-3_chunk_0",
-      "target": "PARENT EPIC/TASK"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-3_chunk_0",
-      "target": "SUBTASK"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-3_chunk_0",
-      "target": "EPIC/TASK"
-    },
-    {
-      "relation": "has",
-      "source_chunk": "KAN-3_chunk_0",
-      "source": "JIRA TICKET",
-      "target": "JIRA TICKET KEY"
-    },
-    {
-      "relation": "has",
-      "source_chunk": "KAN-1_chunk_0",
-      "source": "JIRA TICKET",
-      "target": "SUMMARY"
-    },
-    {
-      "relation": "has",
-      "source_chunk": "KAN-1_chunk_0",
-      "source": "JIRA TICKET",
-      "target": "STATUS"
-    },
-    {
-      "relation": "can have",
-      "source_chunk": "KAN-1_chunk_0",
-      "source": "JIRA TICKET",
-      "target": "PARENT EPIC/TASK"
-    },
-    {
-      "relation": "has",
-      "source_chunk": "KAN-1_chunk_0",
-      "source": "JIRA TICKET",
-      "target": "KEY"
-    },
-    {
-      "relation": "has",
-      "source_chunk": "KAN-2_chunk_0",
-      "source": "JIRA TICKET",
-      "target": "DESCRIPTION"
-    },
-    {
-      "relation": "is a child of",
-      "source_chunk": "KAN-3_chunk_0",
-      "source": "SUBTASK",
-      "target": "EPIC/TASK"
     },
     {
       "relation": "contains",
@@ -4516,64 +4326,14 @@
       "target": "KAN-2_chunk_0"
     },
     {
-      "relation": "references",
-      "source": "KAN-2_chunk_0",
-      "target": "JIRA TICKET"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-2_chunk_0",
-      "target": "KEY"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-2_chunk_0",
-      "target": "SUMMARY"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-2_chunk_0",
-      "target": "STATUS"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-2_chunk_0",
-      "target": "PARENT EPIC/TASK"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-2_chunk_0",
-      "target": "DESCRIPTION"
-    },
-    {
       "relation": "contains",
       "source": "KAN-1",
       "target": "KAN-1_chunk_0"
     },
     {
-      "relation": "references",
-      "source": "KAN-1_chunk_0",
-      "target": "JIRA TICKET"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-1_chunk_0",
-      "target": "KEY"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-1_chunk_0",
-      "target": "SUMMARY"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-1_chunk_0",
-      "target": "STATUS"
-    },
-    {
-      "relation": "references",
-      "source": "KAN-1_chunk_0",
-      "target": "PARENT EPIC/TASK"
+      "relation": "contains",
+      "source": "KAN-4",
+      "target": "KAN-4_chunk_0"
     }
   ]
 }

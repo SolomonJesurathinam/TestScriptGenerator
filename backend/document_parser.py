@@ -99,6 +99,38 @@ def parse_file(file_path: Path | str) -> str:
     elif ext in [".json", ".aom"]:
         return load_json_or_aom(path)
         
+    elif ext in [".xlsx", ".xls"]:
+        try:
+            import pandas as pd
+            xl = pd.ExcelFile(path)
+            sheets_text = []
+            for sheet_name in xl.sheet_names:
+                df = xl.parse(sheet_name)
+                if df.empty:
+                    continue
+                sheets_text.append(f"## Sheet: {sheet_name}\n")
+                
+                # Fill NaN with empty string and convert to string
+                df_filled = df.fillna("").astype(str)
+                
+                headers = list(df_filled.columns)
+                # Avoid empty columns headers
+                headers = [h if not h.startswith("Unnamed:") else "" for h in headers]
+                
+                header_row = "| " + " | ".join(headers) + " |"
+                sep_row = "| " + " | ".join(["---"] * len(headers)) + " |"
+                sheets_text.append(header_row)
+                sheets_text.append(sep_row)
+                
+                for _, row in df_filled.iterrows():
+                    row_vals = [val.strip().replace("\n", "<br>") for val in row.values]
+                    sheets_text.append("| " + " | ".join(row_vals) + " |")
+                sheets_text.append("")
+                
+            return "\n".join(sheets_text)
+        except Exception as e:
+            raise ValueError(f"Failed to parse Excel file {path.name}: {e}")
+            
     else:
         raise ValueError(f"Unsupported file format: {ext}")
 
