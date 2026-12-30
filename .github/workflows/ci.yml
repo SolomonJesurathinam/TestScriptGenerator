@@ -16,4 +16,4 @@ jobs:
       - name: Install pytest
         run: pip install pytest
       - name: Run exporter unit tests
-        run: pytest tests/test_exporters.py -v
+        run: python -m pytest tests/test_exporters.py -v
