@@ -1,37 +1,60 @@
-# TestScriptGenerator
+<div align="center">
 
-AI-assisted QA test script generator that combines **RAG (`ChromaDB` + `sentence-transformers`)**, **knowledge graph retrieval (`NetworkX`)**, PDF/document ingestion, and optional **Jira** ticket context to synthesize structured test cases and scripts.
+# TestScriptGenerator (GraphRAG QA Workbench)
 
-## Key Capabilities
+**Hybrid Vector RAG + Knowledge Graph test case synthesizer turning Jira tickets, Confluence pages, and product specs into Styled Excel, Cucumber Gherkin, Playwright TypeScript, and TestRail CSV suites.**
 
-- **Document & Spec Ingestion:** Parses PDF and text requirement docs (`pypdf`) into vector + graph stores
-- **Hybrid Retrieval:** Combines local embeddings (`nomic-ai/nomic-embed-text-v1.5`) via `ChromaDB` with entity/relationship lookups in `graph_db`
-- **LLM Generation:** OpenAI-compatible / OpenRouter integration configured via environment variables
-- **Optional Jira Sync:** Supports pulling requirements via JQL (`jira_jql.txt`)
+![CI](https://github.com/SolomonJesurathinam/TestScriptGenerator/actions/workflows/ci.yml/badge.svg)
+![GraphRAG](https://img.shields.io/badge/Architecture-ChromaDB_+_NetworkX-00B4D8?style=flat-square)
+![Playwright](https://img.shields.io/badge/Export-Playwright_TS-2EAD33?style=flat-square)
+![Gherkin](https://img.shields.io/badge/Export-Cucumber_BDD-23D96C?style=flat-square)
+![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B?style=flat-square)
 
-## Tech Stack
+</div>
 
-- Python, `openai`, `chromadb`, `sentence-transformers`, `pypdf`, `networkx`, `python-dotenv`
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Src["Jira Tickets · Confluence · Local DOCX/PDF/MD"] --> Idx["Chunker + Indexer"]
+    Idx --> VDB["ChromaDB Vector Store"]
+    Idx --> GDB["NetworkX Knowledge Graph"]
+    VDB --> Rank["Hybrid Reranker + Metadata Filters"]
+    GDB --> Rank
+    Rank --> LLM["LLM Test Synthesizer"]
+    LLM --> Score["QA Coverage Scorer (0-100)"]
+    LLM --> Exp["Multi-Format Exporters<br/>Excel · Gherkin · Playwright .spec.ts · CSV · JSON"]
+```
+
+---
+
+## What's New in v3.0
+
+- **Playwright `.spec.ts` Skeleton Generator (`export_to_playwright_ts`):** Turn manual test tables directly into typed Playwright tests with `test.step(...)` blocks
+- **Cucumber Gherkin (`.feature`), TestRail CSV & JSON Exporters (`backend/exporters.py`):** Wired into both the Streamlit UI and headless CLI
+- **Automated QA Coverage Quality Scorer (`0–100`):** Audits generated suites for Happy Path, Edge/Negative, Security/Boundary coverage, and step completeness
+- **Headless CI CLI (`cli.py`):** Export & score suites in pipelines without launching Streamlit
 
 ## Setup
 
 ```bash
+cp .env.example .env
 pip install -r requirements.txt
 ```
 
-Create a local `.env` file (do not commit secrets):
-
-```env
-OPENROUTER_API_KEY=your_key_here
-EMBEDDING_PROVIDER=local
-# Optional Jira settings:
-# JIRA_URL=https://your-domain.atlassian.net
-# JIRA_EMAIL=you@example.com
-# JIRA_API_TOKEN=your_token
-```
-
-Run the application:
+## Usage
 
 ```bash
-python app.py
+# Launch Streamlit GraphRAG Workbench
+streamlit run app.py
+
+# Headless CLI Exporters & Quality Scorer
+python cli.py --input scratch/generated_test_cases_KAN-4.md --format playwright --out checkout.spec.ts
+python cli.py --input scratch/generated_test_cases_KAN-4.md --format gherkin --out suite.feature
+python cli.py --input scratch/generated_test_cases_KAN-4.md --score
+
+# Run unit tests
+pytest tests/test_exporters.py -v
 ```

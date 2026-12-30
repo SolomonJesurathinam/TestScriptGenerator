@@ -2,6 +2,11 @@ openai
 chromadb
 sentence-transformers
 pypdf
+python-docx
 python-dotenv
 einops
 networkx
+streamlit
+pandas
+openpyxl
+requests

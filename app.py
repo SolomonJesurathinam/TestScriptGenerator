@@ -605,34 +605,76 @@ with tab_gen:
 
     # Show Generated Test Cases Full-Width at the bottom
     if st.session_state.generated_testcases:
+        from backend.exporters import (
+            export_to_csv,
+            export_to_gherkin,
+            export_to_playwright_ts,
+            score_test_suite,
+        )
+
         st.markdown("---")
         st.subheader("📋 Generated Manual Test Scripts")
+
+        # QA Coverage & Quality Score Banner
+        q_report = score_test_suite(st.session_state.generated_testcases)
+        q_col1, q_col2, q_col3, q_col4 = st.columns(4)
+        q_col1.metric("QA Quality Score", f"{q_report['score']}/100")
+        q_col2.metric("Total Test Cases", q_report["total_cases"])
+        q_col3.metric("Edge / Negative", q_report["breakdown"]["edge_or_negative"])
+        q_col4.metric("Security / Boundary", q_report["breakdown"]["security_or_boundary"])
+        if q_report["suggestions"]:
+            st.info("Coverage hints: " + " · ".join(q_report["suggestions"]))
+
         st.markdown(st.session_state.generated_testcases)
         
-        # Download Action
-        col_dl_md, col_dl_xlsx = st.columns(2)
+        # Multi-Format Download Actions
+        tid = st.session_state.current_ticket_id or "suite"
+        col_dl_md, col_dl_xlsx, col_dl_bdd, col_dl_pw, col_dl_csv = st.columns(5)
         with col_dl_md:
             st.download_button(
-                label="💾 Download Test Scripts Markdown",
+                label="💾 Markdown",
                 data=st.session_state.generated_testcases,
-                file_name=f"generated_test_cases_{st.session_state.current_ticket_id}.md",
+                file_name=f"generated_test_cases_{tid}.md",
                 mime="text/markdown",
                 use_container_width=True
             )
         with col_dl_xlsx:
             try:
-                # Convert Markdown tables to Excel sheets
                 dfs = parse_markdown_tables(st.session_state.generated_testcases)
                 excel_bytes = dataframes_to_excel_bytes(dfs)
                 st.download_button(
-                    label="📊 Download Test Scripts Excel (XLSX)",
+                    label="📊 Excel (XLSX)",
                     data=excel_bytes,
-                    file_name=f"generated_test_cases_{st.session_state.current_ticket_id}.xlsx",
+                    file_name=f"generated_test_cases_{tid}.xlsx",
                     mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                     use_container_width=True
                 )
             except Exception as ex:
-                st.error(f"Failed to generate Excel download: {ex}")
+                st.error(f"Excel error: {ex}")
+        with col_dl_bdd:
+            st.download_button(
+                label="🥒 Gherkin (.feature)",
+                data=export_to_gherkin(st.session_state.generated_testcases, feature_name=f"Ticket {tid}"),
+                file_name=f"{tid}.feature",
+                mime="text/plain",
+                use_container_width=True
+            )
+        with col_dl_pw:
+            st.download_button(
+                label="🎭 Playwright (.spec.ts)",
+                data=export_to_playwright_ts(st.session_state.generated_testcases, suite_name=f"Ticket {tid}"),
+                file_name=f"{tid}.spec.ts",
+                mime="text/plain",
+                use_container_width=True
+            )
+        with col_dl_csv:
+            st.download_button(
+                label="📄 TestRail CSV",
+                data=export_to_csv(st.session_state.generated_testcases),
+                file_name=f"test_cases_{tid}.csv",
+                mime="text/csv",
+                use_container_width=True
+            )
 
 # Tab 2: Synced Knowledge Base
 with tab_kb:
