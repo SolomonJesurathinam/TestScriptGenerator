@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  unit-tests:
+  unit-and-cli-smoke:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,5 +15,13 @@ jobs:
           python-version: "3.12"
       - name: Install pytest
         run: pip install pytest
-      - name: Run exporter unit tests
+      - name: Run exporter & quality scorer unit tests
         run: python -m pytest tests/test_exporters.py -v
+      - name: End-to-End CLI Smoke Test (Gherkin, Playwright TS, CSV, JSON, QA Score)
+        run: |
+          python cli.py --input scratch/generated_test_cases_KAN-4.md --format gherkin --out /tmp/kan4.feature
+          python cli.py --input scratch/generated_test_cases_KAN-4.md --format playwright --out /tmp/kan4.spec.ts
+          python cli.py --input scratch/generated_test_cases_KAN-4.md --format csv --out /tmp/kan4.csv
+          python cli.py --input scratch/generated_test_cases_KAN-4.md --format json --out /tmp/kan4.json
+          python cli.py --input scratch/generated_test_cases_KAN-4.md --score
+          python -c "import json; d=json.load(open('/tmp/kan4.json')); assert d['count'] >= 5; print('CLI SMOKE PASS:', d['count'], 'cases')"
